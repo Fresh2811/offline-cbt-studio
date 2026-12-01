@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1e3a8a">
+<meta name="description" content="OFFLINE CBT STUDIO — Upload PDFs, Text, or Photos and practice 100-question random CBT mock tests 100% offline with graphical scorecard.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>OFFLINE CBT STUDIO</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --navy: #0f172a;
+  --green: #16a34a;
+  --green-soft: #dcfce7;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --purple: #7c3aed;
+  --purple-soft: #f3e8ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --navy: #020617;
+  --green: #22c55e;
+  --green-soft: rgba(34, 197, 94, 0.16);
+  --red: #ef4444;
+  --red-soft: rgba(239, 68, 68, 0.16);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --purple: #a855f7;
+  --purple-soft: rgba(168, 85, 247, 0.18);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+button { cursor: pointer; border: none; background: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.hidden { display: none !important; }
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.nav-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { filter: brightness(0.92); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { filter: brightness(0.92); }
+.btn-purple { background: var(--purple); color: #fff; }
+.btn-purple:hover { filter: brightness(0.92); }
+.btn-outline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { background: var(--surface-2); }
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.btn-soft:hover { filter: brightness(0.95); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+.btn-lg { padding: 12px 20px; font-size: 15px; border-radius: 10px; }
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+/* Layout */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Hero & Stats */
+.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-banner h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+.hero-banner p { font-size: 14px; color: #cbd5e1; max-width: 620px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pill-hero { background: rgba(255,255,255,0.14); color: #fff; }
+.pill-blue { background: var(--primary-soft); color: var(--primary); }
+.pill-green { background: var(--green-soft); color: var(--green); }
+.pill-red { background: var(--red-soft); color: var(--red); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.stat-val { font-size: 26px; font-weight: 800; margin-top: 4px; }
+.stat-hint { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* Upload Zone */
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 28px 18px;
+  text-align: center;
+  background: var(--surface-2);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Forms */
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--primary);
+}
+
+/* Subject Section Pills & Selection Bar */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.sec-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.sec-pill:hover { border-color: var(--primary); color: var(--text); }
+.sec-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.sec-select-mini {
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Library List */
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.file-left { display: flex; align-items: center; gap: 12px; min-width: 220px; flex: 1; }
+.file-check { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+.file-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.file-meta h4 { font-size: 14px; font-weight: 700; word-break: break-word; }
+.file-meta p { font-size: 12px; color: var(--text-muted); }
+.file-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* CBT Exam View */
+.cbt-topbar {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.timer-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.12);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.timer-box.warn { background: var(--amber); color: #111; }
+.timer-box.danger { background: var(--red); color: #fff; }
+
+.cbt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .cbt-layout { grid-template-columns: 1fr; }
+}
+.q-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.q-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+.q-image-wrap {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+  text-align: center;
+  padding: 8px;
+}
+.q-image-wrap img {
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.option-list { display: flex; flex-direction: column; gap: 10px; }
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  width: 100%;
+  transition: all 0.14s ease;
+}
+.option-card:hover { border-color: var(--primary); }
+.option-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.option-card.selected .opt-letter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.opt-text { font-size: 14px; padding-top: 3px; line-height: 1.5; }
+.cbt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Palette */
+.legend-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 11px;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.st-not-visited { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.st-not-answered { background: var(--red); color: #fff; }
+.st-answered { background: var(--green); color: #fff; }
+.st-marked { background: var(--purple); color: #fff; }
+.st-ans-marked { background: var(--purple); color: #fff; position: relative; }
+.st-ans-marked::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 1px solid #fff;
+}
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.pal-btn {
+  height: 36px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+.pal-btn:hover { transform: scale(1.05); }
+.pal-btn.current { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+
+/* Charts & Scorecard */
+.chart-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+.chart-box svg { max-width: 100%; height: auto; }
+.review-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--surface-2);
+}
+.review-opt {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.review-opt.is-correct {
+  border-color: var(--green);
+  background: var(--green-soft);
+  font-weight: 700;
+}
+.review-opt.is-wrong {
+  border-color: var(--red);
+  background: var(--red-soft);
+  font-weight: 700;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { font-size: 16px; font-weight: 800; }
+
+/* Toast */
+.toast-wrap {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  border-left: 4px solid var(--primary);
+}
+.toast.success { border-left-color: var(--green); }
+.toast.error { border-left-color: var(--red); }
+.toast.warn { border-left-color: var(--amber); }
+
+.kbd-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kbd {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-size: 11px;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          <path d="m9 10 2 2 4-4"></path>
+        </svg>
+      </div>
+      <div>
+        <span>OFFLINE CBT STUDIO</span>
+        <span class="brand-sub" id="offlineBadge">100% Offline Ready</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="dashboard" id="navDashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="library" id="navLibrary">Saved Files (<span id="navFileCount">0</span>)</button>
+      <button class="nav-btn" data-tab="exam" id="navExam">CBT Test</button>
+      <button class="nav-btn" data-tab="scorecard" id="navScorecard">Scorecard &amp; History</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-soft btn-sm" id="installAppBtn" title="Install OFFLINE CBT STUDIO">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Install App
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- TAB 1: DASHBOARD -->
+  <section id="view-dashboard">
+    <div class="hero-banner">
+      <div>
+        <h1>OFFLINE CBT STUDIO</h1>
+        <p>Upload any Text PDF (auto-extracts MCQs + Answer Key), Image-Only Coaching PDF (auto-slices 2-column Photo Cards), TXT, or Photos — 100% offline with random 100-Q CBT exam and graphical scorecard.</p>
+        <div class="hero-badges">
+          <span class="pill pill-hero">PDF / TXT / Photo Upload</span>
+          <span class="pill pill-hero">Random 100-Q Engine</span>
+          <span class="pill pill-hero">Offline IndexedDB Vault</span>
+          <span class="pill pill-hero">Graphical Scorecard</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-success btn-lg" id="heroStartBtn">Start Random CBT Test</button>
+      </div>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:18px;">
+      <div class="stat-card">
+        <div class="stat-label">Saved Offline Files</div>
+        <div class="stat-val" id="statFiles">0</div>
+        <div class="stat-hint">Stored in browser vault</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Question Pool</div>
+        <div class="stat-val" id="statQuestions">0</div>
+        <div class="stat-hint">From selected files</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tests Completed</div>
+        <div class="stat-val" id="statTests">0</div>
+        <div class="stat-hint">Saved in offline history</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Average Accuracy</div>
+        <div class="stat-val" id="statAvgAcc">0%</div>
+        <div class="stat-hint">Across all attempts</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- Upload Panel -->
+      <div class="card">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload PDF, Text, or Photos (Saves Offline)
+        </div>
+        <div class="card-sub">Drop multiple files at once. Text PDFs &amp; TXT auto-extract MCQs; Photos become interactive CBT Image Questions.</div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="uploadSectionSelect">Save Uploaded Files to Subject Section</label>
+          <select id="uploadSectionSelect">
+            <option value="AUTO" selected>Auto-Detect Subject from File Name</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="Maths">Maths</option>
+            <option value="Science">Science</option>
+            <option value="GK">GK</option>
+            <option value="GS">GS</option>
+            <option value="Computer">Computer</option>
+          </select>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <div style="font-weight:700;font-size:14px;">Click or Drag &amp; Drop Files Here</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Supports .PDF, .TXT, .JSON, .JPG, .PNG, .WEBP</div>
+          <div class="upload-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPickPdf">Upload PDF / TXT</button>
+            <button type="button" class="btn btn-purple btn-sm" id="btnPickPhoto">Upload Photos</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnOpenPaste">Paste Text / Q&amp;A</button>
+          </div>
+          <input type="file" id="fileInputDocs" class="hidden" multiple accept=".pdf,.txt,.json,application/pdf,text/plain,application/json">
+          <input type="file" id="fileInputPhotos" class="hidden" multiple accept="image/*">
+        </div>
+
+        <div id="uploadStatusBox" class="hidden" style="margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--primary-soft);font-size:13px;font-weight:600;"></div>
+      </div>
+
+      <!-- Test Launcher Panel -->
+      <div class="card">
+        <div class="card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Configure Random CBT Mock Test
+        </div>
+        <div class="card-sub">Automatically shuffles your saved offline bank and picks random questions just like a real CBT exam.</div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cfgTestTitle">Test Name</label>
+            <input type="text" id="cfgTestTitle" value="Random 100-Q CBT Mock">
+          </div>
+          <div class="field">
+            <label for="cfgQCount">Random Questions</label>
+            <select id="cfgQCount">
+              <option value="100" selected>100 Random Questions (Default)</option>
+              <option value="50">50 Random Questions</option>
+              <option value="25">25 Random Questions</option>
+              <option value="10">10 Quick Practice</option>
+              <option value="9999">All Available Questions</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cfgDuration">Timer (Minutes)</label>
+            <input type="number" id="cfgDuration" min="1" max="300" value="60">
+          </div>
+          <div class="field">
+            <label for="cfgMarking">Marking Scheme</label>
+            <select id="cfgMarking">
+              <option value="1|0.25" selected>+1 Correct / -0.25 Wrong (SSC/RRB)</option>
+              <option value="2|0.5">+2 Correct / -0.50 Wrong (SSC CGL)</option>
+              <option value="1|0.33">+1 Correct / -0.33 Wrong (1/3 Negative)</option>
+              <option value="1|0">+1 Correct / 0 Negative</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="cfgShuffleOpts" checked style="width:16px;height:16px;accent-color:var(--primary);">
+            Shuffle Question Order
+          </label>
+          <button class="btn btn-primary btn-lg" id="btnStartConfigured">Launch CBT Exam</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SAVED LIBRARY -->
+  <section id="view-library" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <div class="card-title">Offline Saved Files &amp; Question Banks</div>
+          <div class="card-sub" style="margin-bottom:0;">Checked files are included in the random 100-question pool. All files stay saved offline in IndexedDB.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnExportBackup">Export JSON Backup</button>
+          <button class="btn btn-soft btn-sm" id="btnLoadSampleAgain">Add Starter Pack</button>
+          <button class="btn btn-primary btn-sm" id="btnLibAddMore">+ Add Files</button>
+        </div>
+      </div>
+
+      <div class="section-tabs" id="libSectionTabs"></div>
+
+      <div class="select-bar">
+        <div style="font-size:13px;font-weight:700;" id="libSelectionSummary">Selected: 0 files (0 questions)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-outline btn-sm" id="btnSelectAllSec">Select All Here</button>
+          <button class="btn btn-outline btn-sm" id="btnDeselectAll">Clear Selection</button>
+          <button class="btn btn-success btn-sm" id="btnStartFromSelected">Start Test from Selected Files</button>
+        </div>
+      </div>
+
+      <div id="libraryList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CBT EXAM -->
+  <section id="view-exam" class="hidden">
+    <div id="examEmptyState" class="card" style="text-align:center;padding:40px 20px;">
+      <h3 style="font-size:18px;margin-bottom:8px;">No Active CBT Test Running</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Start a random 100-question CBT test from your saved offline files.</p>
+      <button class="btn btn-primary btn-lg" id="btnExamEmptyStart">Start Random CBT Test</button>
+    </div>
+
+    <div id="examActiveWrap" class="hidden">
+      <div class="cbt-topbar">
+        <div>
+          <div style="font-weight:800;font-size:15px;" id="examTitleDisplay">Random CBT Mock</div>
+          <div style="font-size:12px;color:#cbd5e1;" id="examMetaDisplay">Question 1 of 100</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="timer-box" id="examTimerBox">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="examTimerText">60:00</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnPauseExam" style="color:#fff;border-color:rgba(255,255,255,0.28);background:rgba(255,255,255,0.1);">Pause</button>
+          <button class="btn btn-danger btn-sm" id="btnSubmitExam">Submit Test</button>
+        </div>
+      </div>
+
+      <div class="cbt-layout">
+        <!-- Question Area -->
+        <div class="card">
+          <div class="q-header">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-blue" id="qNumberBadge">Question 1</span>
+              <span class="pill pill-purple" id="qSourceBadge">Source</span>
+            </div>
+            <span class="pill pill-green" id="qMarksBadge">+1 / -0.25</span>
+          </div>
+
+          <div id="qImageWrap" class="q-image-wrap hidden">
+            <img id="qImageEl" src="" alt="Question image">
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Click image to zoom</div>
+          </div>
+
+          <div class="q-text" id="qTextEl"></div>
+
+          <div class="option-list" id="qOptionsWrap"></div>
+
+          <div class="cbt-footer">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-purple btn-sm" id="btnMarkNext">Mark for Review &amp; Next</button>
+              <button class="btn btn-outline btn-sm" id="btnClearResp">Clear Response</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="btnPrevQ">Previous</button>
+              <button class="btn btn-success btn-sm" id="btnSaveNext">Save &amp; Next</button>
+            </div>
+          </div>
+
+          <div class="kbd-hint">
+            <span>Shortcuts: <span class="kbd">A</span>-<span class="kbd">D</span> Select</span>
+            <span><span class="kbd">&larr;</span>/<span class="kbd">&rarr;</span> Navigate</span>
+            <span><span class="kbd">M</span> Mark Review</span>
+            <span><span class="kbd">C</span> Clear</span>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <aside class="card">
+          <div class="card-title" style="margin-bottom:10px;">Question Palette</div>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="dot st-answered"></span> Answered (<strong id="cntAns">0</strong>)</div>
+            <div class="legend-item"><span class="dot st-not-answered"></span> Not Ans (<strong id="cntNotAns">0</strong>)</div>
+            <div class="legend-item"><span class="dot st-marked"></span> Marked (<strong id="cntMarked">0</strong>)</div>
+            <div class="legend-item"><span class="dot st-not-visited"></span> Not Visited (<strong id="cntNotVis">0</strong>)</div>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SCORECARD & HISTORY -->
+  <section id="view-scorecard" class="hidden">
+    <div id="scorecardEmpty" class="card" style="text-align:center;padding:40px 20px;">
+      <h3 style="font-size:18px;margin-bottom:8px;">No Scorecard Yet</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">Complete a CBT mock test to view your graphical scorecard, accuracy analysis, and answer review.</p>
+      <button class="btn btn-primary" id="btnScoreGoDash">Go to Dashboard</button>
+    </div>
+
+    <div id="scorecardContent" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div class="card-title" id="scTitle">Test Scorecard</div>
+            <div class="card-sub" style="margin-bottom:0;" id="scSubtitle">Completed on ...</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-purple btn-sm" id="btnReattemptWrong">Re-attempt Wrong Questions</button>
+            <button class="btn btn-primary btn-sm" id="btnNewTestFromSc">Start New Random Test</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-4" style="margin-bottom:16px;">
+        <div class="stat-card">
+          <div class="stat-label">Final Score</div>
+          <div class="stat-val" id="scScore" style="color:var(--primary);">0</div>
+          <div class="stat-hint" id="scMaxScore">Out of 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-val" id="scAccuracy" style="color:var(--green);">0%</div>
+          <div class="stat-hint" id="scAttempted">0 attempted</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Correct / Wrong</div>
+          <div class="stat-val"><span id="scCorrect" style="color:var(--green);">0</span> / <span id="scWrong" style="color:var(--red);">0</span></div>
+          <div class="stat-hint" id="scSkipped">0 unanswered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Time Taken</div>
+          <div class="stat-val" id="scTime">00:00</div>
+          <div class="stat-hint" id="scPace">0s / question</div>
+        </div>
+      </div>
+
+      <!-- Graphical Charts -->
+      <div class="grid grid-3" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-title">Response Breakdown</div>
+          <div class="card-sub">Correct vs Wrong vs Unanswered</div>
+          <div class="chart-box" id="chartDonut"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Accuracy Meter</div>
+          <div class="card-sub">Precision on attempted questions</div>
+          <div class="chart-box" id="chartGauge"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Section-Wise Performance</div>
+          <div class="card-sub">Correct (Green) vs Wrong (Red)</div>
+          <div class="chart-box" id="chartBars"></div>
+        </div>
+      </div>
+
+      <!-- Answer Review -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="card-title" style="margin-bottom:0;">Question-by-Question Review</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="reviewFilters">
+            <button class="btn btn-primary btn-sm" data-filter="all">All</button>
+            <button class="btn btn-outline btn-sm" data-filter="correct">Correct</button>
+            <button class="btn btn-outline btn-sm" data-filter="wrong">Wrong</button>
+            <button class="btn btn-outline btn-sm" data-filter="skipped">Unanswered</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+
+    <!-- Past History -->
+    <div class="card">
+      <div class="card-title">Offline Test History &amp; Accuracy Trend</div>
+      <div class="card-sub">Click any past attempt to reopen its full graphical scorecard.</div>
+      <div id="historyTrendWrap" style="margin-bottom:14px;"></div>
+      <div id="historyList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- UNIVERSAL MODAL -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ================= STATE ================= */
+  const DB_NAME = 'OfflineCBTStudioDB';
+  const DB_VER = 1;
+  let db = null;
+  let memoryFallback = { files: [], questions: [], history: [] };
+
+  const state = {
+    files: [],
+    questions: [],
+    history: [],
+    activeTab: 'dashboard',
+    libSection: 'All',
+    exam: null,
+    timerId: null,
+    activeScorecard: null,
+    reviewFilter: 'all',
+    deferredInstallPrompt: null
+  };
+
+  /* ================= STARTER SAMPLE BANK (30 Realistic Questions) ================= */
+  const STARTER_FILE_ID = 'starter_cbt_bank_v1';
+  const STARTER_QUESTIONS = [
+    { text: 'Which article of the Indian Constitution deals with the Right to Equality before Law?', options: ['Article 14', 'Article 19', 'Article 21', 'Article 32'], answer: 0 },
+    { text: 'If a train 180 meters long crosses a pole in 9 seconds, what is its speed in km/hr?', options: ['60 km/hr', '72 km/hr', '80 km/hr', '64 km/hr'], answer: 1 },
+    { text: 'What is the SI unit of electrical resistance?', options: ['Volt', 'Ampere', 'Ohm', 'Watt'], answer: 2 },
+    { text: 'Find the missing number in the series: 3, 7, 15, 31, 63, ?', options: ['125', '127', '129', '126'], answer: 1 },
+    { text: 'Which river is known as the "Dakshin Ganga" (Ganga of the South)?', options: ['Krishna', 'Kaveri', 'Godavari', 'Narmada'], answer: 2 },
+    { text: 'A shopkeeper buys an article for Rs. 400 and sells it for Rs. 500. What is his profit percentage?', options: ['20%', '25%', '15%', '30%'], answer: 1 },
+    { text: 'Which organelle is called the "Powerhouse of the Cell"?', options: ['Ribosome', 'Nucleus', 'Mitochondria', 'Golgi Apparatus'], answer: 2 },
+    { text: 'In a certain code, COMPUTER is written as RFUVQNPC. How is MEDICINE written in that code?', options: ['EOJDJEFM', 'MFEJDJOE', 'EOJDEJFM', 'FMEJDJOE'], answer: 0 },
+    { text: 'Who was the first woman Governor of an Indian state?', options: ['Indira Gandhi', 'Sucheta Kripalani', 'Sarojini Naidu', 'Vijayalakshmi Pandit'], answer: 2 },
+    { text: 'The average of 5 consecutive odd numbers is 27. What is the largest of these numbers?', options: ['29', '31', '33', '35'], answer: 1 },
+    { text: 'Which gas is most abundant in Earth\'s atmosphere?', options: ['Oxygen', 'Carbon Dioxide', 'Argon', 'Nitrogen'], answer: 3 },
+    { text: 'If A can complete a work in 12 days and B in 24 days, in how many days will they complete it together?', options: ['6 days', '8 days', '9 days', '10 days'], answer: 1 },
+    { text: 'Where is the headquarters of ISRO (Indian Space Research Organisation) located?', options: ['Hyderabad', 'Sriharikota', 'Bengaluru', 'Thiruvananthapuram'], answer: 2 },
+    { text: 'What is the chemical formula of Baking Soda?', options: ['Na2CO3', 'NaHCO3', 'NaCl', 'CaCO3'], answer: 1 },
+    { text: 'Select the odd one out: 16, 25, 36, 48, 64', options: ['25', '36', '48', '64'], answer: 2 },
+    { text: 'Which planet in our solar system has the largest number of known moons?', options: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'], answer: 1 },
+    { text: 'What is 15% of 240 plus 20% of 150?', options: ['60', '66', '72', '56'], answer: 1 },
+    { text: 'The Battle of Plassey was fought in which year?', options: ['1757', '1764', '1857', '1761'], answer: 0 },
+    { text: 'Which vitamin is primarily produced when human skin is exposed to sunlight?', options: ['Vitamin A', 'Vitamin B12', 'Vitamin C', 'Vitamin D'], answer: 3 },
+    { text: 'If East becomes North-East, what will North become?', options: ['North-West', 'South-West', 'West', 'North-East'], answer: 0 },
+    { text: 'What is the compound interest on Rs. 10,000 at 10% per annum for 2 years compounded annually?', options: ['Rs. 2,000', 'Rs. 2,100', 'Rs. 2,200', 'Rs. 1,900'], answer: 1 },
+    { text: 'Which Indian state has the longest coastline?', options: ['Maharashtra', 'Tamil Nadu', 'Andhra Pradesh', 'Gujarat'], answer: 3 },
+    { text: 'In computing, what does HTTP stand for?', options: ['HyperText Transfer Protocol', 'High Transmission Text Program', 'Hyperlink Tracking Transfer Path', 'Host Terminal Transfer Protocol'], answer: 0 },
+    { text: 'A ratio of two numbers is 3:5 and their sum is 96. Find the smaller number.', options: ['30', '36', '42', '48'], answer: 1 },
+    { text: 'Who wrote the Indian National Anthem "Jana Gana Mana"?', options: ['Bankim Chandra Chatterjee', 'Rabindranath Tagore', 'Subhas Chandra Bose', 'Sarojini Naidu'], answer: 1 },
+    { text: 'Which blood group is known as the Universal Donor (RBC)?', options: ['AB+', 'O-', 'O+', 'A-'], answer: 1 },
+    { text: 'If the perimeter of a square is 64 cm, what is its area?', options: ['128 sq cm', '196 sq cm', '256 sq cm', '512 sq cm'], answer: 2 },
+    { text: 'Which mountain pass connects Leh in Ladakh to the Kashmir Valley?', options: ['Nathu La', 'Zoji La', 'Rohtang Pass', 'Shipki La'], answer: 1 },
+    { text: 'What is the LCM of 12, 18, and 24?', options: ['36', '48', '72', '96'], answer: 2 },
+    { text: 'Which constitutional amendment lowered the voting age in India from 21 to 18 years?', options: ['42nd Amendment', '44th Amendment', '61st Amendment', '73rd Amendment'], answer: 2 }
+  ];
+
+  const SUBJECT_SECTIONS = ['Reasoning', 'Maths', 'Science', 'GK', 'GS', 'Computer'];
+
+  function detectSubjectSection(fileName) {
+    const sel = $('uploadSectionSelect') ? $('uploadSectionSelect').value : 'AUTO';
+    if (sel && sel !== 'AUTO' && SUBJECT_SECTIONS.includes(sel)) return sel;
+    const n = String(fileName || '').toLowerCase();
+    if (/reason|coding|decod|alphabet|alphanumeric|syllog|blood|puzzle|seating|series|analogy|dice|clock|calendar|direction|ranking|venn/.test(n)) return 'Reasoning';
+    if (/math|percent|discount|profit|loss|ratio|algebra|trigo|geom|mensur|number\s*system|si|ci|interest|time|work|speed|train|boat|average|lcm|hcf|quant/.test(n)) return 'Maths';
+    if (/science|physics|chem|bio|botany|zoology|cell|atom|acid|force|optics|electric/.test(n)) return 'Science';
+    if (/computer|ms\s*word|excel|internet|cpu|ram|os|network|dbms|software|hardware|shortcut/.test(n)) return 'Computer';
+    if (/gs|general\s*stud|polity|constitution|history|geography|econom/.test(n)) return 'GS';
+    if (/gk|general\s*know|static|current\s*affair|award|book|sport/.test(n)) return 'GK';
+    return 'GK';
+  }
+
+  /* ================= HELPERS ================= */
+  const $ = (id) => document.getElementById(id);
+
+  function uid(prefix) {
+    return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatBytes(bytes) {
+    if (!bytes) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1048576).toFixed(2) + ' MB';
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return h > 0 ? pad(h) + ':' + pad(m) + ':' + pad(r) : pad(m) + ':' + pad(r);
+  }
+
+  function showToast(msg, type) {
+    const wrap = $('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 260);
+    }, 3400);
+  }
+
+  function openModal(title, htmlContent) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = htmlContent;
+    $('modalBackdrop').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    $('modalBackdrop').classList.add('hidden');
+    $('modalBody').innerHTML = '';
+  }
+
+  /* ================= INDEXEDDB STORAGE ================= */
+  function initDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) { resolve(null); return; }
+      try {
+        const req = indexedDB.open(DB_NAME, DB_VER);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('files')) d.createObjectStore('files', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('questions')) {
+            const qs = d.createObjectStore('questions', { keyPath: 'id' });
+            qs.createIndex('fileId', 'fileId', { unique: false });
+          }
+          if (!d.objectStoreNames.contains('history')) d.createObjectStore('history', { keyPath: 'id' });
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = () => resolve(null);
+      } catch (err) {
+        resolve(null);
+      }
+    });
+  }
+
+  function dbGetAll(store) {
+    return new Promise((resolve) => {
+      if (!db) { resolve([...memoryFallback[store]]); return; }
+      const tx = db.transaction(store, 'readonly');
+      const req = tx.objectStore(store).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => resolve([]);
+    });
+  }
+
+  function dbPutMany(store, items) {
+    return new Promise((resolve) => {
+      if (!db) {
+        items.forEach((it) => {
+          const idx = memoryFallback[store].findIndex((x) => x.id === it.id);
+          if (idx >= 0) memoryFallback[store][idx] = it; else memoryFallback[store].push(it);
+        });
+        resolve(true);
+        return;
+      }
+      const tx = db.transaction(store, 'readwrite');
+      const st = tx.objectStore(store);
+      items.forEach((it) => st.put(it));
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  }
+
+  function dbDelete(store, id) {
+    return new Promise((resolve) => {
+      if (!db) {
+        memoryFallback[store] = memoryFallback[store].filter((x) => x.id !== id);
+        resolve(true);
+        return;
+      }
+      const tx = db.transaction(store, 'readwrite');
+      tx.objectStore(store).delete(id);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    });
+  }
+
+  async function deleteFileAndQuestions(fileId) {
+    await dbDelete('files', fileId);
+    const toDel = state.questions.filter((q) => q.fileId === fileId);
+    for (const q of toDel) await dbDelete('questions', q.id);
+    await loadAllFromDB();
+    renderAll();
+    showToast('File deleted from offline storage.', 'warn');
+  }
+
+  async function loadAllFromDB() {
+    state.files = (await dbGetAll('files')).map((f) => {
+      if (!f.section || !SUBJECT_SECTIONS.includes(f.section)) f.section = detectSubjectSection(f.name);
+      return f;
+    });
+    state.questions = await dbGetAll('questions');
+    state.history = (await dbGetAll('history')).sort((a, b) => b.timestamp - a.timestamp);
+  }
+
+  async function seedStarterBank(force) {
+    const exists = state.files.some((f) => f.id === STARTER_FILE_ID);
+    if (exists && !force) return;
+    if (exists && force) {
+      showToast('Starter Pack is already in your library.', 'warn');
+      return;
+    }
+    const fileRec = {
+      id: STARTER_FILE_ID,
+      name: 'Starter Competitive Exam Pack (GK + Quant + Reasoning)',
+      type: 'BUILT-IN',
+      section: 'GK',
+      size: 6400,
+      addedAt: new Date().toLocaleDateString(),
+      included: true,
+      questionCount: STARTER_QUESTIONS.length
+    };
+    const qRecs = STARTER_QUESTIONS.map((q, idx) => ({
+      id: STARTER_FILE_ID + '_q' + idx,
+      fileId: STARTER_FILE_ID,
+      fileName: fileRec.name,
+      text: q.text,
+      imageData: '',
+      options: q.options,
+      answer: q.answer
+    }));
+    await dbPutMany('files', [fileRec]);
+    await dbPutMany('questions', qRecs);
+    await loadAllFromDB();
+    renderAll();
+    if (force) showToast('Starter Pack added (30 questions).', 'success');
+  }
+
+  /* ================= PURE-JS OFFLINE PDF TEXT + IMAGE EXTRACTOR ================= */
+  async function inflateBytes(bytes) {
+    if (typeof DecompressionStream === 'undefined') return null;
+    // Trim trailing CR/LF before endstream so Chromium DecompressionStream never throws on trailing junk
+    let end = bytes.length;
+    while (end > 0 && (bytes[end - 1] === 10 || bytes[end - 1] === 13)) end--;
+    const cleanBytes = end === bytes.length ? bytes : bytes.subarray(0, end);
+
+    for (const fmt of ['deflate', 'deflate-raw']) {
+      try {
+        const stream = new Blob([cleanBytes]).stream().pipeThrough(new DecompressionStream(fmt));
+        const reader = stream.getReader();
+        const chunks = [];
+        let total = 0;
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            if (value && value.length) { chunks.push(value); total += value.length; }
+          }
+        } catch (readErr) {
+          // If Chromium throws trailing-junk error AFTER emitting decompressed data, keep the decompressed data!
+          if (!total) throw readErr;
+        }
+        if (total > 0) {
+          const out = new Uint8Array(total);
+          let off = 0;
+          for (const c of chunks) { out.set(c, off); off += c.length; }
+          return out;
+        }
+      } catch (e) { /* try next format */ }
+    }
+    return null;
+  }
+
+  function parsePdfCMap(str) {
+    const map = new Map();
+    const charRe = /beginbfchar([\s\S]*?)endbfchar/g;
+    let m;
+    while ((m = charRe.exec(str)) !== null) {
+      const pairRe = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+      let p;
+      while ((p = pairRe.exec(m[1])) !== null) {
+        const srcHex = p[1].toUpperCase();
+        const dstHex = p[2];
+        let out = '';
+        for (let i = 0; i + 3 < dstHex.length; i += 4) {
+          out += String.fromCharCode(parseInt(dstHex.slice(i, i + 4), 16));
+        }
+        if (!out && dstHex.length === 2) out = String.fromCharCode(parseInt(dstHex, 16));
+        map.set(srcHex, out);
+      }
+    }
+    const rangeRe = /beginbfrange([\s\S]*?)endbfrange/g;
+    while ((m = rangeRe.exec(str)) !== null) {
+      const lineRe = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[([\s\S]*?)\])/g;
+      let r;
+      while ((r = lineRe.exec(m[1])) !== null) {
+        const start = parseInt(r[1], 16);
+        const end = parseInt(r[2], 16);
+        const hexLen = r[1].length;
+        if (r[3]) {
+          const base = parseInt(r[3], 16);
+          for (let code = start; code <= end && (code - start) < 512; code++) {
+            map.set(code.toString(16).toUpperCase().padStart(hexLen, '0'), String.fromCharCode(base + (code - start)));
+          }
+        } else if (r[4]) {
+          const arr = r[4].match(/<([0-9A-Fa-f]+)>/g) || [];
+          arr.forEach((h, idx) => {
+            const dstHex = h.slice(1, -1);
+            let out = '';
+            for (let i = 0; i + 3 < dstHex.length; i += 4) out += String.fromCharCode(parseInt(dstHex.slice(i, i + 4), 16));
+            map.set((start + idx).toString(16).toUpperCase().padStart(hexLen, '0'), out);
+          });
+        }
+      }
+    }
+    return map;
+  }
+
+  function decodePdfHexWithCMap(hex, cmap) {
+    const clean = hex.replace(/\s+/g, '').toUpperCase();
+    if (!clean) return '';
+    if (cmap && cmap.size > 0) {
+      let out = '';
+      const step = cmap.has(clean.slice(0, 4)) ? 4 : (cmap.has(clean.slice(0, 2)) ? 2 : 4);
+      for (let i = 0; i + step <= clean.length; i += step) {
+        const k = clean.slice(i, i + step);
+        if (cmap.has(k)) out += cmap.get(k);
+        else {
+          const cp = parseInt(k, 16);
+          if (cp >= 32 && cp <= 126) out += String.fromCharCode(cp);
+        }
+      }
+      return out;
+    }
+    if (clean.startsWith('FEFF')) {
+      let out = '';
+      for (let i = 4; i + 3 < clean.length; i += 4) out += String.fromCharCode(parseInt(clean.slice(i, i + 4), 16));
+      return out;
+    }
+    let out = '';
+    for (let i = 0; i + 1 < clean.length; i += 2) {
+      const cp = parseInt(clean.slice(i, i + 2), 16);
+      if (cp >= 32 && cp <= 126) out += String.fromCharCode(cp);
+    }
+    return out;
+  }
+
+  function decodePdfLiteral(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '\\' && i + 1 < str.length) {
+        const nxt = str[++i];
+        if (nxt === 'n') out += '\n';
+        else if (nxt === 'r') out += '\r';
+        else if (nxt === 't') out += '\t';
+        else if (nxt === 'b') out += '\b';
+        else if (nxt === 'f') out += '\f';
+        else if (nxt === '(' || nxt === ')' || nxt === '\\') out += nxt;
+        else if (/[0-7]/.test(nxt)) {
+          let oct = nxt;
+          if (i + 1 < str.length && /[0-7]/.test(str[i + 1])) oct += str[++i];
+          if (i + 1 < str.length && /[0-7]/.test(str[i + 1])) oct += str[++i];
+          out += String.fromCharCode(parseInt(oct, 8));
+        } else {
+          out += nxt;
+        }
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function groupPdfTextItems(list) {
+    if (!list.length) return '';
+    const rows = [];
+    list.sort((a, b) => b.y - a.y || a.x - b.x);
+    for (const it of list) {
+      let row = rows.find((r) => Math.abs(r.y - it.y) <= 3.5);
+      if (!row) { row = { y: it.y, items: [] }; rows.push(row); }
+      row.items.push(it);
+    }
+    rows.sort((a, b) => b.y - a.y);
+    return rows.map((r) => {
+      r.items.sort((a, b) => a.x - b.x);
+      let line = '';
+      for (let k = 0; k < r.items.length; k++) {
+        const cur = r.items[k];
+        if (k > 0) {
+          const prev = r.items[k - 1];
+          const gap = cur.x - prev.x;
+          if (gap > 8 && !line.endsWith(' ') && !cur.txt.startsWith(' ')) line += ' ';
+        }
+        line += cur.txt;
+      }
+      return line.trim();
+    }).filter(Boolean).join('\n');
+  }
+
+  async function extractTextFromPDF(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const latin = new TextDecoder('latin1').decode(bytes);
+    const objCMap = new Map();
+    const fontObjToCMapObj = new Map();
+    const fontNameToFontObj = new Map();
+
+    const objRe = /(\d+)\s+0\s+obj\b([\s\S]{1,1200}?)(?:stream|endobj)/g;
+    let om;
+    while ((om = objRe.exec(latin)) !== null) {
+      const objNum = om[1], dict = om[2];
+      const tu = dict.match(/\/ToUnicode\s+(\d+)\s+0\s+R/);
+      if (tu) fontObjToCMapObj.set(objNum, tu[1]);
+      const fRefRe = /(\/F\d+)\s+(\d+)\s+0\s+R/g;
+      let fm;
+      while ((fm = fRefRe.exec(dict)) !== null) {
+        if (!fontNameToFontObj.has(fm[1])) fontNameToFontObj.set(fm[1], fm[2]);
+      }
+    }
+
+    const contentStreams = [];
+    let pos = 0;
+    while (pos < latin.length) {
+      const sIdx = latin.indexOf('stream', pos);
+      if (sIdx === -1) break;
+      let dataStart = sIdx + 6;
+      if (latin[dataStart] === '\r' && latin[dataStart + 1] === '\n') dataStart += 2;
+      else if (latin[dataStart] === '\n' || latin[dataStart] === '\r') dataStart += 1;
+      const eIdx = latin.indexOf('endstream', dataStart);
+      if (eIdx === -1) break;
+      const headerSlice = latin.slice(Math.max(0, sIdx - 400), sIdx);
+      const isFlate = /FlateDecode/.test(headerSlice);
+      const isImage = /\/Subtype\s*\/Image/.test(headerSlice);
+      const objMatch = headerSlice.match(/(\d+)\s+0\s+obj\b[\s\S]*$/);
+      const objNum = objMatch ? objMatch[1] : null;
+
+      if (!isImage && eIdx > dataStart && (eIdx - dataStart) < 5 * 1024 * 1024) {
+        const lenMatch = headerSlice.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/);
+        let sliceEnd = eIdx;
+        if (lenMatch) {
+          const declaredLen = parseInt(lenMatch[1], 10);
+          if (declaredLen > 0 && dataStart + declaredLen <= eIdx) sliceEnd = dataStart + declaredLen;
+        }
+        const rawSlice = bytes.slice(dataStart, sliceEnd);
+        let decodedStr = '';
+        if (isFlate) {
+          const inflated = await inflateBytes(rawSlice);
+          if (inflated) decodedStr = new TextDecoder('latin1').decode(inflated);
+        } else {
+          decodedStr = latin.slice(dataStart, sliceEnd);
+        }
+        if (decodedStr) {
+          if (decodedStr.indexOf('begincmap') !== -1) {
+            if (objNum) objCMap.set(objNum, parsePdfCMap(decodedStr));
+          } else if (decodedStr.indexOf('BT') !== -1) {
+            contentStreams.push(decodedStr);
+          }
+        }
+      }
+      pos = eIdx + 9;
+    }
+
+    const resolvedFontCMaps = new Map();
+    for (const [fName, fObj] of fontNameToFontObj.entries()) {
+      const cmObj = fontObjToCMapObj.get(fObj);
+      if (cmObj && objCMap.has(cmObj)) resolvedFontCMaps.set(fName, objCMap.get(cmObj));
+    }
+
+    const pagesText = [];
+    for (const decodedStr of contentStreams) {
+      const items = [];
+      const btRe = /BT([\s\S]*?)ET/g;
+      let m, curFont = '';
+      while ((m = btRe.exec(decodedStr)) !== null) {
+        const blk = m[1];
+        const fm = blk.match(/(\/F\d+)\s+[\d.]+\s+Tf/);
+        if (fm) curFont = fm[1];
+        const cmap = resolvedFontCMaps.get(curFont) || null;
+
+        let x = 0, y = 0;
+        const tm = blk.match(/([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+Tm/);
+        if (tm) { x = parseFloat(tm[5]); y = parseFloat(tm[6]); }
+        else {
+          const td = blk.match(/([-\d.]+)\s+([-\d.]+)\s+Td/);
+          if (td) { x = parseFloat(td[1]); y = parseFloat(td[2]); }
+        }
+        if (y > 725 || (y > 0 && y < 68)) continue;
+
+        let txt = '';
+        const tkRe = /\[([\s\S]*?)\]\s*TJ|\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|<([0-9A-Fa-f\s]+)>\s*Tj/g;
+        let t;
+        while ((t = tkRe.exec(blk)) !== null) {
+          if (t[1] !== undefined) {
+            const inRe = /\(([^()\\]*(?:\\.[^()\\]*)*)\)|<([0-9A-Fa-f\s]+)>|(-?\d+(?:\.\d+)?)/g;
+            let it;
+            while ((it = inRe.exec(t[1])) !== null) {
+              if (it[1] !== undefined) txt += decodePdfLiteral(it[1]);
+              else if (it[2] !== undefined) txt += decodePdfHexWithCMap(it[2], cmap);
+              else if (it[3] !== undefined && parseFloat(it[3]) < -160) txt += ' ';
+            }
+          } else if (t[2] !== undefined) {
+            txt += decodePdfLiteral(t[2]);
+          } else if (t[3] !== undefined) {
+            txt += decodePdfHexWithCMap(t[3], cmap);
+          }
+        }
+        if (txt.trim()) items.push({ x, y, txt });
+      }
+
+      if (items.length) {
+        const ansHeaderItem = items.find((i) => /Answer\s*Key/i.test(i.txt));
+        const upperCellCount = items.filter((i) => /^\(\s*[A-D]\s*\)$/.test(i.txt.trim())).length;
+        const lowerOptCount = items.filter((i) => /^\(\s*[a-d]\s*\)$/.test(i.txt.trim())).length;
+
+        if (ansHeaderItem) {
+          const above = items.filter((i) => i.y > ansHeaderItem.y + 4);
+          const below = items.filter((i) => i.y <= ansHeaderItem.y + 4);
+          const leftA = above.filter((i) => i.x < 295);
+          const rightA = above.filter((i) => i.x >= 295);
+          const topTxt = (leftA.length > 3 && rightA.length > 3)
+            ? (groupPdfTextItems(leftA) + '\n' + groupPdfTextItems(rightA))
+            : groupPdfTextItems(above);
+          pagesText.push(topTxt + '\n' + groupPdfTextItems(below));
+        } else if (upperCellCount > 10 && lowerOptCount === 0 && !items.some((i) => /\?/.test(i.txt))) {
+          pagesText.push(groupPdfTextItems(items));
+        } else {
+          const left = items.filter((i) => i.x < 295);
+          const right = items.filter((i) => i.x >= 295);
+          if (left.length > 5 && right.length > 5) {
+            pagesText.push(groupPdfTextItems(left) + '\n' + groupPdfTextItems(right));
+          } else {
+            pagesText.push(groupPdfTextItems(items));
+          }
+        }
+      }
+    }
+    return pagesText.join('\n');
+  }
+
+  /* ================= PURE-JS OFFLINE IMAGE-PDF JPEG EXTRACTOR & AUTO-SLICER ================= */
+  function extractJpegsFromPDF(arrayBuffer) {
+    const buf = new Uint8Array(arrayBuffer);
+    const jpegs = [];
+    let i = 0;
+    while (i < buf.length - 4) {
+      if (buf[i] === 0xFF && buf[i + 1] === 0xD8 && buf[i + 2] === 0xFF) {
+        let j = i + 3;
+        let foundEnd = -1;
+        while (j < buf.length - 1) {
+          if (buf[j] === 0xFF && buf[j + 1] === 0xD9) {
+            foundEnd = j + 2;
+            break;
+          }
+          j++;
+        }
+        if (foundEnd !== -1) {
+          const len = foundEnd - i;
+          if (len > 15000) jpegs.push(buf.slice(i, foundEnd));
+          i = foundEnd;
+          continue;
+        }
+      }
+      i++;
+    }
+    return jpegs;
+  }
+
+  function jpegBytesToImage(u8) {
+    return new Promise((resolve, reject) => {
+      const blob = new Blob([u8], { type: 'image/jpeg' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Decode failed')); };
+      img.src = url;
+    });
+  }
+
+  function sliceColumnCanvas(colCanvas) {
+    const w = colCanvas.width, h = colCanvas.height;
+    const ctx = colCanvas.getContext('2d');
+    const imgData = ctx.getImageData(0, 0, w, h).data;
+
+    // Compute per-row dark-pixel density (ignoring light gray watermarks > 175)
+    const rowDark = new Uint16Array(h);
+    for (let y = 0; y < h; y++) {
+      let cnt = 0;
+      const rowOff = y * w * 4;
+      for (let x = 4; x < w - 4; x += 2) {
+        const idx = rowOff + x * 4;
+        const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        // Count crisp text pixels (black, red Hindi, blue options) but skip light gray watermark
+        if (lum < 155 || (r > 150 && g < 90 && b < 90) || (b > 130 && r < 90 && g < 110)) {
+          cnt++;
+        }
+      }
+      rowDark[y] = cnt;
+    }
+
+    // Find blank gaps >= 12px tall to separate question blocks
+    const minGap = Math.max(10, Math.round(h * 0.011));
+    const slices = [];
+    let inBlock = false, blockStart = 0, blankRun = 0;
+
+    for (let y = 0; y < h; y++) {
+      const hasInk = rowDark[y] >= 2;
+      if (hasInk) {
+        if (!inBlock) { inBlock = true; blockStart = Math.max(0, y - 6); }
+        blankRun = 0;
+      } else if (inBlock) {
+        blankRun++;
+        if (blankRun >= minGap) {
+          const blockEnd = Math.min(h, y - blankRun + 6);
+          slices.push({ y1: blockStart, y2: blockEnd });
+          inBlock = false;
+          blankRun = 0;
+        }
+      }
+    }
+    if (inBlock) slices.push({ y1: blockStart, y2: h });
+
+    // Merge small fragments (like standalone option lines or headers) with adjacent blocks
+    const minCardH = Math.round(h * 0.14);
+    const maxCardH = Math.round(h * 0.42);
+    const merged = [];
+    for (const s of slices) {
+      const sh = s.y2 - s.y1;
+      if (merged.length && (sh < minCardH || (merged[merged.length - 1].y2 - merged[merged.length - 1].y1) < minCardH)) {
+        const prev = merged[merged.length - 1];
+        if ((s.y2 - prev.y1) <= maxCardH) {
+          prev.y2 = s.y2;
+          continue;
+        }
+      }
+      if (sh >= 28) merged.push({ y1: s.y1, y2: s.y2 });
+    }
+
+    // Fallback: if slicing produced 0 or 1 huge block, split into 3-4 clean overlapping chunks
+    if (!merged.length) return [];
+    const outDataUrls = [];
+    for (const seg of merged) {
+      const sh = seg.y2 - seg.y1;
+      if (sh < 28) continue;
+      const c = document.createElement('canvas');
+      const targetW = Math.min(w, 820);
+      const scale = targetW / w;
+      c.width = Math.round(w * scale);
+      c.height = Math.round(sh * scale);
+      const cctx = c.getContext('2d');
+      cctx.fillStyle = '#ffffff';
+      cctx.fillRect(0, 0, c.width, c.height);
+      cctx.drawImage(colCanvas, 0, seg.y1, w, sh, 0, 0, c.width, c.height);
+      outDataUrls.push(c.toDataURL('image/jpeg', 0.80));
+    }
+    return outDataUrls;
+  }
+
+  async function processImagePdfPages(fileName, fileSize, jpegs, startPage, endPage, layoutMode, bulkKeyRaw) {
+    const statusBox = $('uploadStatusBox');
+    statusBox.classList.remove('hidden');
+    const qRecs = [];
+    const fId = uid('file');
+
+    const keyMap = {};
+    if (bulkKeyRaw && bulkKeyRaw.trim()) {
+      const up = bulkKeyRaw.toUpperCase();
+      const pairRe = /(\d+)\s*[:\.\-\)]?\s*\(?([A-D])\)?/g;
+      let m, pairs = 0;
+      while ((m = pairRe.exec(up)) !== null) {
+        keyMap[parseInt(m[1], 10)] = ['A','B','C','D'].indexOf(m[2]);
+        pairs++;
+      }
+      if (!pairs) {
+        (up.match(/[A-D]/g) || []).forEach((ltr, idx) => { keyMap[idx + 1] = ['A','B','C','D'].indexOf(ltr); });
+      }
+    }
+
+    const fromIdx = Math.max(0, startPage - 1);
+    const toIdx = Math.min(jpegs.length - 1, endPage - 1);
+    let qCounter = 0;
+
+    for (let p = fromIdx; p <= toIdx; p++) {
+      statusBox.textContent = 'Slicing Image PDF offline: Page ' + (p + 1) + ' of ' + (toIdx + 1) + '...';
+      let img;
+      try { img = await jpegBytesToImage(jpegs[p]); } catch (e) { continue; }
+
+      const iw = img.width, ih = img.height;
+      if (layoutMode === 'full') {
+        const c = document.createElement('canvas');
+        const maxW = 1000;
+        const sc = iw > maxW ? (maxW / iw) : 1;
+        c.width = Math.round(iw * sc);
+        c.height = Math.round(ih * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        qCounter++;
+        qRecs.push({
+          id: uid('q') + '_' + qCounter,
+          fileId: fId,
+          fileName: fileName,
+          text: 'Page ' + (p + 1) + ' — Read the question from the image and select A / B / C / D:',
+          imageData: c.toDataURL('image/jpeg', 0.80),
+          options: ['Option A', 'Option B', 'Option C', 'Option D'],
+          answer: keyMap[qCounter] !== undefined ? keyMap[qCounter] : -1
+        });
+      } else {
+        // Crop coaching ebook top banner (~13.5%), bottom footer (~7.5%), and side borders (~4%)
+        const topY = Math.round(ih * 0.135);
+        const botY = Math.round(ih * 0.925);
+        const leftX = Math.round(iw * 0.042);
+        const rightX = Math.round(iw * 0.958);
+        const bodyW = rightX - leftX;
+        const bodyH = botY - topY;
+
+        const cols = layoutMode === '2col'
+          ? [
+              { x: leftX, w: Math.round(bodyW * 0.495) },
+              { x: leftX + Math.round(bodyW * 0.505), w: Math.round(bodyW * 0.495) }
+            ]
+          : [{ x: leftX, w: bodyW }];
+
+        for (const col of cols) {
+          const colC = document.createElement('canvas');
+          colC.width = col.w;
+          colC.height = bodyH;
+          colC.getContext('2d').drawImage(img, col.x, topY, col.w, bodyH, 0, 0, col.w, bodyH);
+          const cards = sliceColumnCanvas(colC);
+          for (const dataUrl of cards) {
+            qCounter++;
+            qRecs.push({
+              id: uid('q') + '_' + qCounter,
+              fileId: fId,
+              fileName: fileName,
+              text: 'Q' + qCounter + ' (Page ' + (p + 1) + ') — Select the correct option:',
+              imageData: dataUrl,
+              options: ['Option A', 'Option B', 'Option C', 'Option D'],
+              answer: keyMap[qCounter] !== undefined ? keyMap[qCounter] : -1
+            });
+          }
+        }
+      }
+    }
+
+    if (qRecs.length) {
+      const fRec = {
+        id: fId,
+        name: fileName + ' (Image PDF)',
+        type: 'IMG-PDF',
+        section: detectSubjectSection(fileName),
+        size: fileSize,
+        addedAt: new Date().toLocaleDateString(),
+        included: true,
+        questionCount: qRecs.length
+      };
+      await dbPutMany('files', [fRec]);
+      await dbPutMany('questions', qRecs);
+      await loadAllFromDB();
+      renderAll();
+      statusBox.textContent = 'Extracted & saved ' + qRecs.length + ' crisp Image Question Cards offline from ' + fileName + '!';
+      showToast('Saved ' + qRecs.length + ' photo questions offline!', 'success');
+    } else {
+      statusBox.classList.add('hidden');
+      showToast('Could not extract cards from this PDF.', 'error');
+    }
+  }
+
+  function openImagePdfImportModal(fileName, fileSize, jpegs) {
+    const previewBlob = new Blob([jpegs[0]], { type: 'image/jpeg' });
+    const previewUrl = URL.createObjectURL(previewBlob);
+    const defaultEnd = jpegs.length > 25 ? Math.round(jpegs.length * 0.72) : jpegs.length;
+
+    openModal('Offline Image-PDF Studio — ' + fileName,
+      '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-start;">' +
+        '<img id="imgPdfPrev" src="' + previewUrl + '" alt="Page 1 preview" style="width:130px;border-radius:8px;border:1px solid var(--border);flex-shrink:0;">' +
+        '<div style="flex:1;min-width:210px;">' +
+          '<div class="pill pill-purple" style="margin-bottom:8px;">' + jpegs.length + ' Embedded Photo Pages Found (100% Offline)</div>' +
+          '<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">This PDF is image-based (no text layer). OFFLINE CBT STUDIO will slice each page into crisp, exact Photo Question Cards — zero OCR errors on Maths or Hindi!</p>' +
+          '<div class="form-row">' +
+            '<div class="field"><label>Start Page</label><input type="number" id="imgPdfStart" min="1" max="' + jpegs.length + '" value="1"></div>' +
+            '<div class="field"><label>End Page (Skip Solutions)</label><input type="number" id="imgPdfEnd" min="1" max="' + jpegs.length + '" value="' + defaultEnd + '"></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field" style="margin-bottom:10px;"><label>Page Layout Mode</label>' +
+        '<select id="imgPdfLayout">' +
+          '<option value="2col" selected>2-Column Auto-Split (Best for Coaching Ebooks)</option>' +
+          '<option value="1col">1-Column Auto-Split</option>' +
+          '<option value="full">Full Page per Question Card (No Slicing)</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="field" style="margin-bottom:14px;"><label>Optional Answer Key (You can also add/edit later in Saved Files)</label>' +
+        '<input type="text" id="imgPdfKeys" placeholder="Example: 1D 2C 3A 4C 5A ...">' +
+      '</div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+        '<button class="btn btn-outline btn-sm" id="imgPdfCancel">Cancel</button>' +
+        '<button class="btn btn-primary btn-sm" id="imgPdfRun">Extract &amp; Save Offline</button>' +
+      '</div>'
+    );
+
+    $('imgPdfCancel').addEventListener('click', () => { URL.revokeObjectURL(previewUrl); closeModal(); });
+    $('imgPdfRun').addEventListener('click', async () => {
+      const sp = Math.max(1, parseInt($('imgPdfStart').value, 10) || 1);
+      const ep = Math.max(sp, parseInt($('imgPdfEnd').value, 10) || jpegs.length);
+      const layout = $('imgPdfLayout').value;
+      const keys = $('imgPdfKeys').value;
+      URL.revokeObjectURL(previewUrl);
+      closeModal();
+      await processImagePdfPages(fileName, fileSize, jpegs, sp, ep, layout, keys);
+    });
+  }
+
+  /* ================= SMART QUESTION PARSER ================= */
+  function parseQuestionsFromText(rawText) {
+    const clean = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+    // Split Questions section vs Solutions / Answer Key section
+    const solIdx = clean.search(/(?:^|\n)\s*(?:Solutions?\b|Answer\s*Key\b|उत्तर\s*माला|उत्तर\s*कुंजी)/i);
+    const bodyText = solIdx >= 0 ? clean.slice(0, solIdx) : clean;
+    const solText = solIdx >= 0 ? clean.slice(solIdx) : '';
+
+    const mainAns = {};
+    const ctAns = {};
+    if (solText) {
+      const ctSolIdx = solText.search(/Class\s*Test/i);
+      const mainSolPart = ctSolIdx >= 0 ? solText.slice(0, ctSolIdx) : solText;
+      const ctSolPart = ctSolIdx >= 0 ? solText.slice(ctSolIdx) : '';
+      const fillKeys = (txt, target) => {
+        const re = /(?:^|[\s\n])(\d{1,4})\s*\.?\s*\(\s*([A-Da-d])\s*\)|(?:^|[\s\n])(\d{1,4})\s*[\.\-\):]\s*([A-Da-d])(?=\s|$)/g;
+        let m;
+        while ((m = re.exec(txt)) !== null) {
+          const qn = parseInt(m[1] || m[3], 10);
+          const ltr = (m[2] || m[4]).toUpperCase();
+          const idx = ['A','B','C','D'].indexOf(ltr);
+          if (qn > 0 && qn <= 1000 && idx >= 0 && target[qn] === undefined) target[qn] = idx;
+        }
+      };
+      fillKeys(mainSolPart, mainAns);
+      fillKeys(ctSolPart, ctAns);
+    }
+
+    const lines = bodyText.split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !/^\[\s*\d+\s*\]$/.test(l));
+
+    const questions = [];
+    let current = null;
+    let inClassTest = false;
+    let lastQNum = 0;
+
+    // Strict question start: "1. Text" or "19.In a..." (NEVER decimals like "42.85%")
+    const qStartRe = /^(?:Q\.?\s*|Question\s*|प्र\.?\s*|प्रश्न\s*)?(\d{1,3})\s*\.\s*(?![\d%])(.+)/i;
+    const optInlineRe = /\(\s*([A-Da-d])\s*\)/g;
+    const optDotRe = /^([A-Da-d])[\.\)\:\-]\s+(.+)/;
+    const inlineAnsRe = /^(?:Ans(?:wer)?|Correct\s*Answer|उत्तर)\s*[\:\-\.]?\s*\(?([A-Da-d1-4])\)?/i;
+
+    function pushCurrent() {
+      if (!current) return;
+      const filled = current.options.filter(Boolean).length;
+      const qTxt = current.text.replace(/\s+/g, ' ').trim();
+      if (filled >= 3 && qTxt.length >= 8 && !/^\(\s*[A-Da-d]\s*\)/.test(qTxt)) {
+        for (let i = 0; i < 4; i++) {
+          if (!current.options[i]) current.options[i] = 'Option ' + ['A','B','C','D'][i];
+        }
+        const keySrc = current.isCT ? ctAns : mainAns;
+        if (current.answer === -1 && keySrc[current.num] !== undefined) {
+          current.answer = keySrc[current.num];
+        }
+        questions.push({
+          text: qTxt,
+          options: current.options.slice(0, 4).map((o) => o.replace(/\s+/g, ' ').trim()),
+          answer: current.answer
+        });
+      }
+      current = null;
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+
+      if (/^Class\s*Test$/i.test(line)) {
+        pushCurrent();
+        inClassTest = true;
+        lastQNum = 0;
+        continue;
+      }
+
+      const ansM = line.match(inlineAnsRe);
+      if (ansM && current) {
+        const v = ansM[1].toUpperCase();
+        const idxA = ['A','B','C','D'].indexOf(v);
+        const idxN = ['1','2','3','4'].indexOf(v);
+        current.answer = idxA >= 0 ? idxA : idxN;
+        continue;
+      }
+
+      const qM = line.match(qStartRe);
+      if (qM) {
+        const num = parseInt(qM[1], 10);
+        const rest = qM[2].trim();
+        const isPlausibleNext = (lastQNum === 0 && num <= 5) || (num > lastQNum && num <= lastQNum + 35) || (num === 1 && lastQNum >= 20);
+        if (isPlausibleNext && !/^\(\s*[A-Da-d]\s*\)/.test(rest)) {
+          if (num === 1 && lastQNum >= 20) inClassTest = true;
+          pushCurrent();
+          lastQNum = num;
+          current = { num: num, text: rest, options: [], answer: -1, isCT: inClassTest };
+          continue;
+        }
+      }
+
+      if (!current) continue;
+
+      if (/^\(\s*[A-Da-d]\s*\)/.test(line)) {
+        const optMatches = Array.from(line.matchAll(optInlineRe));
+        for (let k = 0; k < optMatches.length; k++) {
+          const startPos = optMatches[k].index + optMatches[k][0].length;
+          const endPos = k + 1 < optMatches.length ? optMatches[k + 1].index : line.length;
+          const val = line.slice(startPos, endPos).trim();
+          const optIdx = ['A','B','C','D'].indexOf(optMatches[k][1].toUpperCase());
+          if (optIdx >= 0 && val) current.options[optIdx] = val;
+        }
+        continue;
+      }
+
+      const dotM = line.match(optDotRe);
+      if (dotM) {
+        const optIdx = ['A','B','C','D'].indexOf(dotM[1].toUpperCase());
+        if (optIdx >= 0) {
+          current.options[optIdx] = dotM[2].trim();
+          continue;
+        }
+      }
+
+      const filledCount = current.options.filter(Boolean).length;
+      if (filledCount === 0) {
+        current.text += ' ' + line;
+      } else if (filledCount < 4 && !/^\d{1,3}\.\s/.test(line)) {
+        for (let k = 3; k >= 0; k--) {
+          if (current.options[k]) { current.options[k] += ' ' + line; break; }
+        }
+      }
+    }
+    pushCurrent();
+    return questions;
+  }
+
+  /* ================= IMAGE COMPRESSION FOR OFFLINE PHOTO QUESTIONS ================= */
+  function compressImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1100;
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => reject(new Error('Image load failed'));
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => reject(new Error('File read failed'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ================= FILE IMPORT HANDLER ================= */
+  async function handleFilesUpload(fileList) {
+    if (!fileList || !fileList.length) return;
+    const statusBox = $('uploadStatusBox');
+    statusBox.classList.remove('hidden');
+    statusBox.textContent = 'Processing ' + fileList.length + ' file(s) offline...';
+
+    let totalAddedQ = 0;
+    let savedFiles = 0;
+    const photoBatch = [];
+    const scannedPdfs = [];
+
+    for (const file of Array.from(fileList)) {
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (file.type.startsWith('image/') || ['jpg','jpeg','png','webp'].includes(ext)) {
+        photoBatch.push(file);
+        continue;
+      }
+
+      if (ext === 'json') {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+          const valid = arr.filter((q) => q && (q.text || q.question || q.imageData));
+          if (valid.length) {
+            const fId = uid('file');
+            const fRec = {
+              id: fId, name: file.name, type: 'JSON', section: detectSubjectSection(file.name), size: file.size,
+              addedAt: new Date().toLocaleDateString(), included: true, questionCount: valid.length
+            };
+            const qRecs = valid.map((q, idx) => ({
+              id: uid('q') + '_' + idx,
+              fileId: fId,
+              fileName: file.name,
+              text: q.text || q.question || ('Question ' + (idx + 1)),
+              imageData: q.imageData || '',
+              options: Array.isArray(q.options) && q.options.length >= 2 ? q.options.slice(0, 4) : ['Option A', 'Option B', 'Option C', 'Option D'],
+              answer: typeof q.answer === 'number' ? q.answer : -1
+            }));
+            await dbPutMany('files', [fRec]);
+            await dbPutMany('questions', qRecs);
+            totalAddedQ += qRecs.length;
+            savedFiles++;
+          }
+        } catch (err) {
+          showToast('Invalid JSON file: ' + file.name, 'error');
+        }
+        continue;
+      }
+
+      if (ext === 'txt' || file.type === 'text/plain') {
+        const text = await file.text();
+        const parsedQs = parseQuestionsFromText(text);
+        if (parsedQs.length) {
+          const fId = uid('file');
+          const fRec = {
+            id: fId, name: file.name, type: 'TXT', section: detectSubjectSection(file.name), size: file.size,
+            addedAt: new Date().toLocaleDateString(), included: true, questionCount: parsedQs.length
+          };
+          const qRecs = parsedQs.map((q, idx) => ({
+            id: uid('q') + '_' + idx, fileId: fId, fileName: file.name,
+            text: q.text, imageData: '', options: q.options, answer: q.answer
+          }));
+          await dbPutMany('files', [fRec]);
+          await dbPutMany('questions', qRecs);
+          totalAddedQ += qRecs.length;
+          savedFiles++;
+        } else {
+          showToast('No MCQ pattern found in ' + file.name + '. Try "Paste Text" to check formatting.', 'warn');
+        }
+        continue;
+      }
+
+      if (ext === 'pdf' || file.type === 'application/pdf') {
+        statusBox.textContent = 'Reading PDF offline: ' + file.name + '...';
+        const buf = await file.arrayBuffer();
+        const extractedText = await extractTextFromPDF(buf);
+        const parsedQs = parseQuestionsFromText(extractedText);
+        if (parsedQs.length >= 2) {
+          const fId = uid('file');
+          const fRec = {
+            id: fId, name: file.name, type: 'PDF', section: detectSubjectSection(file.name), size: file.size,
+            addedAt: new Date().toLocaleDateString(), included: true, questionCount: parsedQs.length
+          };
+          const qRecs = parsedQs.map((q, idx) => ({
+            id: uid('q') + '_' + idx, fileId: fId, fileName: file.name,
+            text: q.text, imageData: '', options: q.options, answer: q.answer
+          }));
+          await dbPutMany('files', [fRec]);
+          await dbPutMany('questions', qRecs);
+          totalAddedQ += qRecs.length;
+          savedFiles++;
+        } else {
+          const jpegs = extractJpegsFromPDF(buf);
+          if (jpegs.length) {
+            statusBox.classList.add('hidden');
+            openImagePdfImportModal(file.name, file.size, jpegs);
+            return;
+          } else {
+            scannedPdfs.push(file.name);
+          }
+        }
+      }
+    }
+
+    if (photoBatch.length) {
+      statusBox.textContent = 'Saving ' + photoBatch.length + ' photo question(s) offline...';
+      const fId = uid('file');
+      const batchName = photoBatch.length === 1 ? photoBatch[0].name : ('Photo Question Set (' + photoBatch.length + ' images)');
+      let totalSize = 0;
+      const qRecs = [];
+      for (let i = 0; i < photoBatch.length; i++) {
+        totalSize += photoBatch[i].size;
+        try {
+          const dataUrl = await compressImageToDataUrl(photoBatch[i]);
+          qRecs.push({
+            id: uid('q') + '_' + i,
+            fileId: fId,
+            fileName: batchName,
+            text: 'Look at the uploaded question photo (' + photoBatch[i].name + ') and select the correct option:',
+            imageData: dataUrl,
+            options: ['Option A', 'Option B', 'Option C', 'Option D'],
+            answer: -1
+          });
+        } catch (err) { /* skip broken image */ }
+      }
+      if (qRecs.length) {
+        const fRec = {
+          id: fId, name: batchName, type: 'PHOTO', section: detectSubjectSection(batchName), size: totalSize,
+          addedAt: new Date().toLocaleDateString(), included: true, questionCount: qRecs.length
+        };
+        await dbPutMany('files', [fRec]);
+        await dbPutMany('questions', qRecs);
+        totalAddedQ += qRecs.length;
+        savedFiles++;
+      }
+    }
+
+    await loadAllFromDB();
+    renderAll();
+
+    if (savedFiles > 0) {
+      statusBox.textContent = 'Saved ' + savedFiles + ' file(s) offline with ' + totalAddedQ + ' question(s)! Ready for Random CBT Test.';
+      showToast('Added ' + totalAddedQ + ' questions offline!', 'success');
+    } else {
+      statusBox.classList.add('hidden');
+    }
+
+    if (scannedPdfs.length) {
+      openModal('Scanned / Image-Only PDF Detected',
+        '<p style="font-size:14px;margin-bottom:12px;">These PDF(s) appear to be scanned images or use custom encoded fonts without selectable text: <strong>' + escapeHtml(scannedPdfs.join(', ')) + '</strong>.</p>' +
+        '<p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Because OFFLINE CBT STUDIO runs 100% offline with zero internet required, you have two fast options:</p>' +
+        '<ul style="font-size:13px;padding-left:18px;margin-bottom:16px;line-height:1.7;">' +
+        '<li><strong>Option 1 (Fastest):</strong> Take screenshots/photos of the pages and upload them via <em>Upload Photos</em> — they become interactive CBT Image Questions immediately!</li>' +
+        '<li><strong>Option 2:</strong> Copy text using your phone\'s Live Text / Lens and paste it via <em>Paste Text / Q&amp;A</em>.</li>' +
+        '</ul>' +
+        '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+        '<button class="btn btn-outline btn-sm" id="modScanClose">Close</button>' +
+        '<button class="btn btn-purple btn-sm" id="modScanPhoto">Upload Photos Instead</button>' +
+        '</div>'
+      );
+      $('modScanClose').addEventListener('click', closeModal);
+      $('modScanPhoto').addEventListener('click', () => { closeModal(); $('fileInputPhotos').click(); });
+    }
+  }
+
+  /* ================= PASTE TEXT MODAL ================= */
+  function openPasteModal() {
+    const samplePlaceholder = '1. Which river is the longest in India?\n(A) Yamuna\n(B) Ganga\n(C) Godavari\n(D) Brahmaputra\nAns: B\n\n2. What is 12 x 12?\n(A) 124\n(B) 144\n(C) 132\n(D) 148\nAns: B';
+    openModal('Paste Text / Questions (Saves Offline)',
+      '<div class="field" style="margin-bottom:10px;"><label>Bank / File Name</label><input type="text" id="pasteBankName" value="Pasted Practice Set ' + (state.files.length + 1) + '"></div>' +
+      '<div class="field" style="margin-bottom:12px;"><label>Paste MCQs (Supports English &amp; Hindi, inline Ans or Answer Key at bottom)</label>' +
+      '<textarea id="pasteBankText" rows="10" placeholder="' + escapeHtml(samplePlaceholder) + '"></textarea></div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+      '<button class="btn btn-outline btn-sm" id="pasteCancelBtn">Cancel</button>' +
+      '<button class="btn btn-primary btn-sm" id="pasteSaveBtn">Extract &amp; Save Offline</button>' +
+      '</div>'
+    );
+    $('pasteCancelBtn').addEventListener('click', closeModal);
+    $('pasteSaveBtn').addEventListener('click', async () => {
+      const name = ($('pasteBankName').value || 'Pasted Set').trim();
+      const text = $('pasteBankText').value || '';
+      const parsed = parseQuestionsFromText(text);
+      if (!parsed.length) {
+        showToast('Could not detect numbered MCQs. Follow 1. Question / (A)-(D) format.', 'error');
+        return;
+      }
+      const fId = uid('file');
+      const fRec = {
+        id: fId, name: name, type: 'TEXT', section: detectSubjectSection(name), size: text.length,
+        addedAt: new Date().toLocaleDateString(), included: true, questionCount: parsed.length
+      };
+      const qRecs = parsed.map((q, idx) => ({
+        id: uid('q') + '_' + idx, fileId: fId, fileName: name,
+        text: q.text, imageData: '', options: q.options, answer: q.answer
+      }));
+      await dbPutMany('files', [fRec]);
+      await dbPutMany('questions', qRecs);
+      await loadAllFromDB();
+      renderAll();
+      closeModal();
+      showToast('Saved ' + parsed.length + ' questions offline!', 'success');
+    });
+  }
+
+  /* ================= ANSWER KEY EDITOR MODAL ================= */
+  function openAnswerKeyModal(fileId) {
+    const file = state.files.find((f) => f.id === fileId);
+    const qs = state.questions.filter((q) => q.fileId === fileId);
+    if (!file || !qs.length) return;
+
+    const currentKeyStr = qs.map((q, i) => (i + 1) + ':' + (q.answer >= 0 ? ['A','B','C','D'][q.answer] : '?')).join(' ');
+    const rowsHtml = qs.slice(0, 120).map((q, idx) => {
+      const opts = ['A','B','C','D'].map((ltr, oi) =>
+        '<button type="button" class="btn btn-sm ' + (q.answer === oi ? 'btn-success' : 'btn-outline') + '" data-qid="' + q.id + '" data-opt="' + oi + '">' + ltr + '</button>'
+      ).join('');
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;">' +
+        '<div style="font-size:12px;flex:1;min-width:180px;"><strong>Q' + (idx + 1) + '.</strong> ' + escapeHtml(q.text.slice(0, 90)) + (q.text.length > 90 ? '...' : '') + '</div>' +
+        '<div style="display:flex;gap:4px;">' + opts + '</div></div>';
+    }).join('');
+
+    openModal('Answer Key — ' + file.name,
+      '<div class="field" style="margin-bottom:10px;">' +
+      '<label>Bulk Set Answer Key (Example: 1A 2C 3B 4D or A B C D)</label>' +
+      '<div style="display:flex;gap:8px;">' +
+      '<input type="text" id="bulkKeyInput" placeholder="1A 2C 3B 4D..." value="' + escapeHtml(currentKeyStr) + '">' +
+      '<button class="btn btn-primary btn-sm" id="applyBulkKeyBtn">Apply</button>' +
+      '</div></div>' +
+      '<div style="max-height:340px;overflow-y:auto;margin-bottom:12px;" id="keyRowsWrap">' + rowsHtml + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;"><button class="btn btn-success btn-sm" id="keyDoneBtn">Done</button></div>'
+    );
+
+    $('keyRowsWrap').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-qid]');
+      if (!btn) return;
+      const qid = btn.getAttribute('data-qid');
+      const opt = parseInt(btn.getAttribute('data-opt'), 10);
+      const qObj = state.questions.find((x) => x.id === qid);
+      if (qObj) {
+        qObj.answer = opt;
+        await dbPutMany('questions', [qObj]);
+        openAnswerKeyModal(fileId);
+      }
+    });
+
+    $('applyBulkKeyBtn').addEventListener('click', async () => {
+      const raw = ($('bulkKeyInput').value || '').toUpperCase();
+      const updated = [];
+      const pairRe = /(\d+)\s*[:\.\-\)]?\s*([A-D])/g;
+      let m, matchedPairs = 0;
+      while ((m = pairRe.exec(raw)) !== null) {
+        const idx = parseInt(m[1], 10) - 1;
+        const ans = ['A','B','C','D'].indexOf(m[2]);
+        if (idx >= 0 && idx < qs.length && ans >= 0) {
+          qs[idx].answer = ans;
+          updated.push(qs[idx]);
+          matchedPairs++;
+        }
+      }
+      if (!matchedPairs) {
+        const letters = raw.match(/[A-D]/g) || [];
+        letters.forEach((ltr, i) => {
+          if (i < qs.length) {
+            qs[i].answer = ['A','B','C','D'].indexOf(ltr);
+            updated.push(qs[i]);
+          }
+        });
+      }
+      if (updated.length) {
+        await dbPutMany('questions', updated);
+        await loadAllFromDB();
+        showToast('Updated answer key for ' + updated.length + ' questions!', 'success');
+        openAnswerKeyModal(fileId);
+      } else {
+        showToast('No valid A/B/C/D answer keys found.', 'warn');
+      }
+    });
+
+    $('keyDoneBtn').addEventListener('click', () => { closeModal(); renderAll(); });
+  }
+
+  /* ================= CBT EXAM ENGINE ================= */
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function startNewExam(customQuestions, customTitle) {
+    const activeFileIds = new Set(state.files.filter((f) => f.included).map((f) => f.id));
+    let pool = customQuestions || state.questions.filter((q) => activeFileIds.has(q.fileId));
+    if (!pool.length) {
+      showToast('No questions available! Upload a PDF, Text, or Photo file first.', 'error');
+      return;
+    }
+
+    const desiredCount = customQuestions ? customQuestions.length : parseInt($('cfgQCount').value, 10);
+    const shouldShuffle = $('cfgShuffleOpts').checked;
+    const durationMin = Math.max(1, parseInt($('cfgDuration').value, 10) || 60);
+    const markParts = ($('cfgMarking').value || '1|0.25').split('|').map(Number);
+    const posMark = markParts[0] || 1;
+    const negMark = markParts[1] || 0;
+
+    if (shouldShuffle && !customQuestions) pool = shuffleArray(pool);
+    const selected = pool.slice(0, Math.min(desiredCount, pool.length));
+
+    clearExamTimer();
+    state.exam = {
+      title: customTitle || ($('cfgTestTitle').value || 'Random CBT Mock').trim(),
+      questions: selected,
+      responses: selected.map(() => -1),
+      visited: selected.map((_, i) => i === 0),
+      marked: selected.map(() => false),
+      currentIdx: 0,
+      durationSec: durationMin * 60,
+      remainingSec: durationMin * 60,
+      paused: false,
+      posMark: posMark,
+      negMark: negMark,
+      startedAt: Date.now()
+    };
+
+    switchTab('exam');
+    renderExam();
+    startExamTimer();
+    showToast('CBT Test started with ' + selected.length + ' random questions!', 'success');
+  }
+
+  function clearExamTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+  }
+
+  function startExamTimer() {
+    clearExamTimer();
+    state.timerId = setInterval(() => {
+      if (!state.exam || state.exam.paused) return;
+      state.exam.remainingSec--;
+      updateTimerDisplay();
+      if (state.exam.remainingSec <= 0) {
+        clearExamTimer();
+        showToast('Time is up! Auto-submitting your CBT test...', 'warn');
+        finalizeExam();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    if (!state.exam) return;
+    const box = $('examTimerBox');
+    const sec = state.exam.remainingSec;
+    $('examTimerText').textContent = formatTime(sec);
+    box.classList.remove('warn', 'danger');
+    if (sec <= 120) box.classList.add('danger');
+    else if (sec <= 600) box.classList.add('warn');
+  }
+
+  function renderExam() {
+    if (!state.exam) {
+      $('examEmptyState').classList.remove('hidden');
+      $('examActiveWrap').classList.add('hidden');
+      return;
+    }
+    $('examEmptyState').classList.add('hidden');
+    $('examActiveWrap').classList.remove('hidden');
+
+    const ex = state.exam;
+    const q = ex.questions[ex.currentIdx];
+    ex.visited[ex.currentIdx] = true;
+
+    $('examTitleDisplay').textContent = ex.title;
+    $('examMetaDisplay').textContent = 'Question ' + (ex.currentIdx + 1) + ' of ' + ex.questions.length;
+    $('qNumberBadge').textContent = 'Question ' + (ex.currentIdx + 1);
+    $('qSourceBadge').textContent = q.fileName || 'Bank';
+    $('qMarksBadge').textContent = '+' + ex.posMark + ' / -' + ex.negMark;
+    $('btnPauseExam').textContent = ex.paused ? 'Resume' : 'Pause';
+    updateTimerDisplay();
+
+    if (q.imageData) {
+      $('qImageWrap').classList.remove('hidden');
+      $('qImageEl').src = q.imageData;
+    } else {
+      $('qImageWrap').classList.add('hidden');
+      $('qImageEl').src = '';
+    }
+
+    $('qTextEl').textContent = q.text;
+
+    const optsWrap = $('qOptionsWrap');
+    const selectedOpt = ex.responses[ex.currentIdx];
+    optsWrap.innerHTML = q.options.map((opt, oi) => {
+      const ltr = ['A','B','C','D'][oi];
+      const cls = selectedOpt === oi ? 'option-card selected' : 'option-card';
+      return '<button type="button" class="' + cls + '" data-opt-idx="' + oi + '" ' + (ex.paused ? 'disabled' : '') + '>' +
+        '<span class="opt-letter">' + ltr + '</span>' +
+        '<span class="opt-text">' + escapeHtml(opt) + '</span>' +
+      '</button>';
+    }).join('');
+
+    $('btnPrevQ').disabled = ex.currentIdx === 0 || ex.paused;
+    $('btnSaveNext').disabled = ex.paused;
+    $('btnMarkNext').disabled = ex.paused;
+    $('btnClearResp').disabled = ex.paused;
+    $('btnSaveNext').textContent = ex.currentIdx === ex.questions.length - 1 ? 'Save' : 'Save & Next';
+
+    renderPalette();
+  }
+
+  function renderPalette() {
+    const ex = state.exam;
+    let cAns = 0, cNotAns = 0, cMarked = 0, cNotVis = 0;
+    const html = ex.questions.map((_, i) => {
+      const answered = ex.responses[i] !== -1;
+      const marked = ex.marked[i];
+      const visited = ex.visited[i];
+      let cls = 'st-not-visited';
+      if (answered && marked) { cls = 'st-ans-marked'; cAns++; cMarked++; }
+      else if (answered) { cls = 'st-answered'; cAns++; }
+      else if (marked) { cls = 'st-marked'; cMarked++; }
+      else if (visited) { cls = 'st-not-answered'; cNotAns++; }
+      else { cNotVis++; }
+      if (i === ex.currentIdx) cls += ' current';
+      return '<button type="button" class="pal-btn ' + cls + '" data-q-idx="' + i + '">' + (i + 1) + '</button>';
+    }).join('');
+    $('paletteGrid').innerHTML = html;
+    $('cntAns').textContent = cAns;
+    $('cntNotAns').textContent = cNotAns;
+    $('cntMarked').textContent = cMarked;
+    $('cntNotVis').textContent = cNotVis;
+  }
+
+  function confirmSubmitModal() {
+    if (!state.exam) return;
+    const ex = state.exam;
+    const answered = ex.responses.filter((r) => r !== -1).length;
+    const unans = ex.questions.length - answered;
+    const marked = ex.marked.filter(Boolean).length;
+    openModal('Submit CBT Test?',
+      '<div class="grid grid-3" style="margin-bottom:14px;">' +
+      '<div class="stat-card"><div class="stat-label">Answered</div><div class="stat-val" style="color:var(--green);">' + answered + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Unanswered</div><div class="stat-val" style="color:var(--red);">' + unans + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Marked</div><div class="stat-val" style="color:var(--purple);">' + marked + '</div></div>' +
+      '</div>' +
+      '<p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Are you sure you want to submit? Your graphical scorecard will be generated and saved offline.</p>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+      '<button class="btn btn-outline btn-sm" id="subCancel">Continue Test</button>' +
+      '<button class="btn btn-danger btn-sm" id="subConfirm">Yes, Submit Now</button>' +
+      '</div>'
+    );
+    $('subCancel').addEventListener('click', closeModal);
+    $('subConfirm').addEventListener('click', () => { closeModal(); finalizeExam(); });
+  }
+
+  async function finalizeExam() {
+    if (!state.exam) return;
+    clearExamTimer();
+    const ex = state.exam;
+    let correct = 0, wrong = 0, skipped = 0, unkeyed = 0;
+
+    ex.questions.forEach((q, i) => {
+      const resp = ex.responses[i];
+      if (resp === -1) { skipped++; }
+      else if (q.answer === -1) { unkeyed++; }
+      else if (resp === q.answer) { correct++; }
+      else { wrong++; }
+    });
+
+    const attempted = ex.questions.length - skipped;
+    const gradedAttempted = correct + wrong;
+    const accuracy = gradedAttempted > 0 ? Math.round((correct / gradedAttempted) * 1000) / 10 : 0;
+    const score = Math.round((correct * ex.posMark - wrong * ex.negMark) * 100) / 100;
+    const maxScore = Math.round((ex.questions.length * ex.posMark) * 100) / 100;
+    const timeTakenSec = Math.max(1, ex.durationSec - ex.remainingSec);
+
+    const record = {
+      id: uid('hist'),
+      timestamp: Date.now(),
+      date: new Date().toLocaleString(),
+      title: ex.title,
+      totalQ: ex.questions.length,
+      attempted: attempted,
+      correct: correct,
+      wrong: wrong,
+      skipped: skipped,
+      unkeyed: unkeyed,
+      score: score,
+      maxScore: maxScore,
+      accuracy: accuracy,
+      timeTakenSec: timeTakenSec,
+      posMark: ex.posMark,
+      negMark: ex.negMark,
+      responses: ex.responses,
+      questions: ex.questions.map((q) => ({
+        text: q.text, imageData: q.imageData, options: q.options, answer: q.answer, fileName: q.fileName
+      }))
+    };
+
+    await dbPutMany('history', [record]);
+    await loadAllFromDB();
+    state.exam = null;
+    state.activeScorecard = record;
+    state.reviewFilter = 'all';
+    renderAll();
+    switchTab('scorecard');
+    showToast('Scorecard ready & saved offline!', 'success');
+  }
+
+  /* ================= OFFLINE SVG CHARTS ================= */
+  function buildDonutSvg(correct, wrong, skipped, accuracy) {
+    const total = Math.max(1, correct + wrong + skipped);
+    const r = 68, cx = 95, cy = 95, circ = 2 * Math.PI * r;
+    const cLen = (correct / total) * circ;
+    const wLen = (wrong / total) * circ;
+    const sLen = (skipped / total) * circ;
+
+    return '<svg viewBox="0 0 190 190" width="185" height="185" role="img" aria-label="Score breakdown donut chart">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--border)" stroke-width="20"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--green)" stroke-width="20" stroke-dasharray="' + cLen + ' ' + circ + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="var(--red)" stroke-width="20" stroke-dasharray="' + wLen + ' ' + circ + '" stroke-dashoffset="' + (-cLen) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="' + sLen + ' ' + circ + '" stroke-dashoffset="' + (-(cLen + wLen)) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"/>' +
+      '<text x="' + cx + '" y="' + (cy - 4) + '" text-anchor="middle" fill="var(--text)" font-size="24" font-weight="800">' + accuracy + '%</text>' +
+      '<text x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">ACCURACY</text>' +
+      '</svg>' +
+      '<div style="display:flex;gap:12px;font-size:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">' +
+      '<span><strong style="color:var(--green);">&#9679;</strong> Correct: ' + correct + '</span>' +
+      '<span><strong style="color:var(--red);">&#9679;</strong> Wrong: ' + wrong + '</span>' +
+      '<span><strong style="color:#94a3b8;">&#9679;</strong> Skipped: ' + skipped + '</span>' +
+      '</div>';
+  }
+
+  function buildGaugeSvg(accuracy) {
+    const pct = Math.max(0, Math.min(100, accuracy));
+    const r = 74, cx = 100, cy = 105;
+    const halfCirc = Math.PI * r;
+    const filled = (pct / 100) * halfCirc;
+    const color = pct >= 75 ? 'var(--green)' : (pct >= 50 ? 'var(--amber)' : 'var(--red)');
+    const grade = pct >= 85 ? 'Excellent' : (pct >= 70 ? 'Good' : (pct >= 50 ? 'Average' : 'Needs Practice'));
+
+    return '<svg viewBox="0 0 200 130" width="210" height="135" role="img" aria-label="Accuracy gauge">' +
+      '<path d="M 26 105 A 74 74 0 0 1 174 105" fill="none" stroke="var(--border)" stroke-width="18" stroke-linecap="round"/>' +
+      '<path d="M 26 105 A 74 74 0 0 1 174 105" fill="none" stroke="' + color + '" stroke-width="18" stroke-linecap="round" stroke-dasharray="' + filled + ' ' + halfCirc + '"/>' +
+      '<text x="100" y="92" text-anchor="middle" fill="var(--text)" font-size="26" font-weight="800">' + pct + '%</text>' +
+      '<text x="100" y="114" text-anchor="middle" fill="' + color + '" font-size="13" font-weight="700">' + grade + '</text>' +
+      '</svg>';
+  }
+
+  function buildBlockBarSvg(rec) {
+    const chunkCount = rec.totalQ >= 40 ? 4 : Math.max(1, Math.min(4, Math.ceil(rec.totalQ / 10)));
+    const chunkSize = Math.ceil(rec.totalQ / chunkCount);
+    const blocks = [];
+    for (let b = 0; b < chunkCount; b++) {
+      const start = b * chunkSize;
+      const end = Math.min(rec.totalQ, start + chunkSize);
+      let c = 0, w = 0;
+      for (let i = start; i < end; i++) {
+        const r = rec.responses[i];
+        const a = rec.questions[i].answer;
+        if (r !== -1 && a !== -1) { if (r === a) c++; else w++; }
+      }
+      blocks.push({ label: 'Q' + (start + 1) + '-' + end, c: c, w: w });
+    }
+    const maxVal = Math.max(1, ...blocks.map((b) => Math.max(b.c, b.w)));
+    const W = 270, H = 165, padB = 28, padT = 16;
+    const plotH = H - padB - padT;
+    const groupW = W / blocks.length;
+
+    const bars = blocks.map((b, i) => {
+      const gx = i * groupW + groupW * 0.2;
+      const bw = Math.min(22, groupW * 0.26);
+      const ch = (b.c / maxVal) * plotH;
+      const wh = (b.w / maxVal) * plotH;
+      return '<rect x="' + gx + '" y="' + (H - padB - ch) + '" width="' + bw + '" height="' + ch + '" rx="4" fill="var(--green)"/>' +
+        '<text x="' + (gx + bw / 2) + '" y="' + (H - padB - ch - 4) + '" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="700">' + b.c + '</text>' +
+        '<rect x="' + (gx + bw + 4) + '" y="' + (H - padB - wh) + '" width="' + bw + '" height="' + wh + '" rx="4" fill="var(--red)"/>' +
+        '<text x="' + (gx + bw + 4 + bw / 2) + '" y="' + (H - padB - wh - 4) + '" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="700">' + b.w + '</text>' +
+        '<text x="' + (gx + bw + 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="600">' + b.label + '</text>';
+    }).join('');
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="270" height="165" role="img" aria-label="Section performance bar chart">' +
+      '<line x1="8" y1="' + (H - padB) + '" x2="' + (W - 8) + '" y2="' + (H - padB) + '" stroke="var(--border)" stroke-width="1"/>' +
+      bars + '</svg>';
+  }
+
+  function buildHistoryTrendSvg() {
+    if (state.history.length < 2) return '';
+    const recent = state.history.slice(0, 10).reverse();
+    const W = 560, H = 120, padX = 28, padY = 18;
+    const stepX = (W - padX * 2) / (recent.length - 1);
+    const pts = recent.map((h, i) => {
+      const x = padX + i * stepX;
+      const y = H - padY - ((h.accuracy / 100) * (H - padY * 2));
+      return { x, y, acc: h.accuracy };
+    });
+    const pathD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+    const dots = pts.map((p) =>
+      '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="var(--primary)" stroke="var(--surface)" stroke-width="2"/>' +
+      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="700">' + p.acc + '%</text>'
+    ).join('');
+
+    return '<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;">' +
+      '<div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:6px;">Accuracy Trend (Last ' + recent.length + ' Tests)</div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-height:130px;">' +
+      '<path d="' + pathD + '" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>' +
+      dots + '</svg></div>';
+  }
+
+  /* ================= RENDERERS ================= */
+  function renderDashboardStats() {
+    const activeIds = new Set(state.files.filter((f) => f.included).map((f) => f.id));
+    const activeQs = state.questions.filter((q) => activeIds.has(q.fileId)).length;
+    const avgAcc = state.history.length
+      ? Math.round((state.history.reduce((s, h) => s + h.accuracy, 0) / state.history.length) * 10) / 10
+      : 0;
+
+    $('statFiles').textContent = state.files.length;
+    $('navFileCount').textContent = state.files.length;
+    $('statQuestions').textContent = activeQs;
+    $('statTests').textContent = state.history.length;
+    $('statAvgAcc').textContent = avgAcc + '%';
+  }
+
+  function renderLibrary() {
+    // 1. Render Subject Section Filter Tabs
+    const tabsWrap = $('libSectionTabs');
+    const allTabs = ['All'].concat(SUBJECT_SECTIONS);
+    tabsWrap.innerHTML = allTabs.map((sec) => {
+      const cnt = sec === 'All' ? state.files.length : state.files.filter((f) => f.section === sec).length;
+      const cls = state.libSection === sec ? 'sec-pill active' : 'sec-pill';
+      return '<button type="button" class="' + cls + '" data-sec-tab="' + sec + '">' + sec + ' (' + cnt + ')</button>';
+    }).join('');
+
+    // 2. Render Selected Files Summary Bar
+    const selectedFiles = state.files.filter((f) => f.included);
+    const selIds = new Set(selectedFiles.map((f) => f.id));
+    const selQsCount = state.questions.filter((q) => selIds.has(q.fileId)).length;
+    $('libSelectionSummary').textContent = 'Selected: ' + selectedFiles.length + ' file(s) • ' + selQsCount + ' questions ready for CBT';
+    $('btnStartFromSelected').disabled = selQsCount === 0;
+
+    // 3. Render Filtered Files List
+    const wrap = $('libraryList');
+    const visibleFiles = state.libSection === 'All'
+      ? state.files
+      : state.files.filter((f) => f.section === state.libSection);
+
+    if (!visibleFiles.length) {
+      wrap.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-muted);font-size:14px;">No files in <strong>' + escapeHtml(state.libSection) + '</strong> section yet. Upload files from Dashboard or move a file here using its section dropdown.</div>';
+      return;
+    }
+
+    wrap.innerHTML = visibleFiles.map((f) => {
+      const badgeColor = f.type === 'PDF' ? 'pill-red' : (f.type === 'PHOTO' || f.type === 'IMG-PDF' ? 'pill-purple' : 'pill-blue');
+      const qs = state.questions.filter((q) => q.fileId === f.id);
+      const keyed = qs.filter((q) => q.answer >= 0).length;
+      const secOpts = SUBJECT_SECTIONS.map((s) =>
+        '<option value="' + s + '"' + (f.section === s ? ' selected' : '') + '>' + s + '</option>'
+      ).join('');
+      return '<div class="file-item" style="' + (f.included ? 'border-color:var(--primary);' : '') + '">' +
+        '<div class="file-left">' +
+          '<input type="checkbox" class="file-check" data-toggle-file="' + f.id + '" ' + (f.included ? 'checked' : '') + ' title="Include this file in CBT test">' +
+          '<div class="file-badge ' + badgeColor + '">' + escapeHtml(f.type) + '</div>' +
+          '<div class="file-meta">' +
+            '<h4>' + escapeHtml(f.name) + ' <span class="pill pill-blue" style="margin-left:4px;">' + escapeHtml(f.section) + '</span></h4>' +
+            '<p>' + qs.length + ' Questions &bull; ' + keyed + ' Answer Keys &bull; ' + formatBytes(f.size) + ' &bull; Added ' + escapeHtml(f.addedAt) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="file-actions">' +
+          '<select class="sec-select-mini" data-move-sec="' + f.id + '" title="Change Subject Section">' + secOpts + '</select>' +
+          '<button class="btn btn-outline btn-sm" data-key-file="' + f.id + '">Answer Key</button>' +
+          '<button class="btn btn-soft btn-sm" data-test-file="' + f.id + '">Test Only This</button>' +
+          '<button class="btn btn-danger btn-sm" data-del-file="' + f.id + '">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderScorecard() {
+    const rec = state.activeScorecard || state.history[0] || null;
+    if (!rec) {
+      $('scorecardEmpty').classList.remove('hidden');
+      $('scorecardContent').classList.add('hidden');
+    } else {
+      $('scorecardEmpty').classList.add('hidden');
+      $('scorecardContent').classList.remove('hidden');
+
+      $('scTitle').textContent = rec.title;
+      $('scSubtitle').textContent = 'Completed: ' + rec.date + ' • Marking: +' + rec.posMark + ' / -' + rec.negMark;
+      $('scScore').textContent = rec.score;
+      $('scMaxScore').textContent = 'Out of ' + rec.maxScore;
+      $('scAccuracy').textContent = rec.accuracy + '%';
+      $('scAttempted').textContent = rec.attempted + ' / ' + rec.totalQ + ' attempted';
+      $('scCorrect').textContent = rec.correct;
+      $('scWrong').textContent = rec.wrong;
+      $('scSkipped').textContent = rec.skipped + ' unanswered' + (rec.unkeyed ? ' • ' + rec.unkeyed + ' unkeyed' : '');
+      $('scTime').textContent = formatTime(rec.timeTakenSec);
+      $('scPace').textContent = Math.round(rec.timeTakenSec / Math.max(1, rec.totalQ)) + 's / question';
+
+      $('chartDonut').innerHTML = buildDonutSvg(rec.correct, rec.wrong, rec.skipped, rec.accuracy);
+      $('chartGauge').innerHTML = buildGaugeSvg(rec.accuracy);
+      $('chartBars').innerHTML = buildBlockBarSvg(rec);
+
+      renderReviewList(rec);
+    }
+
+    $('historyTrendWrap').innerHTML = buildHistoryTrendSvg();
+    const hList = $('historyList');
+    if (!state.history.length) {
+      hList.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">No test attempts recorded yet.</div>';
+    } else {
+      hList.innerHTML = state.history.map((h) =>
+        '<div class="file-item" style="cursor:pointer;" data-open-hist="' + h.id + '">' +
+          '<div class="file-meta"><h4>' + escapeHtml(h.title) + '</h4><p>' + escapeHtml(h.date) + ' &bull; ' + h.totalQ + ' Qs &bull; Time: ' + formatTime(h.timeTakenSec) + '</p></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<span class="pill pill-blue">Score: ' + h.score + '/' + h.maxScore + '</span>' +
+            '<span class="pill pill-green">Acc: ' + h.accuracy + '%</span>' +
+            '<button class="btn btn-outline btn-sm" data-open-hist="' + h.id + '">View</button>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    }
+  }
+
+  function renderReviewList(rec) {
+    const filter = state.reviewFilter;
+    document.querySelectorAll('#reviewFilters button').forEach((b) => {
+      b.className = 'btn btn-sm ' + (b.getAttribute('data-filter') === filter ? 'btn-primary' : 'btn-outline');
+    });
+
+    const items = [];
+    rec.questions.forEach((q, idx) => {
+      const resp = rec.responses[idx];
+      const status = resp === -1 ? 'skipped' : (q.answer === -1 ? 'unkeyed' : (resp === q.answer ? 'correct' : 'wrong'));
+      if (filter !== 'all' && status !== filter) return;
+      const badge = status === 'correct' ? '<span class="pill pill-green">Correct</span>'
+        : (status === 'wrong' ? '<span class="pill pill-red">Wrong</span>'
+        : (status === 'unkeyed' ? '<span class="pill pill-amber">No Answer Key</span>'
+        : '<span class="pill pill-purple">Unanswered</span>'));
+
+      const optsHtml = q.options.map((opt, oi) => {
+        let cls = 'review-opt';
+        let tag = '';
+        if (q.answer === oi) { cls += ' is-correct'; tag = ' (Correct Answer)'; }
+        if (resp === oi && q.answer !== oi) { cls += ' is-wrong'; tag = ' (Your Answer)'; }
+        else if (resp === oi && q.answer === oi) { tag = ' (Your Answer ✓)'; }
+        return '<div class="' + cls + '"><strong>' + ['A','B','C','D'][oi] + '.</strong> ' + escapeHtml(opt) + tag + '</div>';
+      }).join('');
+
+      const imgHtml = q.imageData ? '<div style="margin:8px 0;"><img src="' + q.imageData + '" alt="Question photo" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--border);"></div>' : '';
+      items.push('<div class="review-item">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">' +
+          '<strong>Q' + (idx + 1) + '</strong>' + badge +
+        '</div>' +
+        imgHtml +
+        '<div style="font-size:14px;font-weight:600;margin-bottom:6px;">' + escapeHtml(q.text) + '</div>' +
+        optsHtml +
+      '</div>');
+    });
+
+    $('reviewList').innerHTML = items.length ? items.join('') : '<div style="font-size:13px;color:var(--text-muted);padding:12px 0;">No questions match this filter.</div>';
+  }
+
+  function renderAll() {
+    renderDashboardStats();
+    renderLibrary();
+    renderExam();
+    renderScorecard();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    ['dashboard', 'library', 'exam', 'scorecard'].forEach((t) => {
+      $('view-' + t).classList.toggle('hidden', t !== tab);
+    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ================= INSTALL APP / PWA MODAL ================= */
+  function handleInstallClick() {
+    if (state.deferredInstallPrompt) {
+      state.deferredInstallPrompt.prompt();
+      state.deferredInstallPrompt.userChoice.then((choice) => {
+        if (choice.outcome === 'accepted') showToast('OFFLINE CBT STUDIO installed!', 'success');
+        state.deferredInstallPrompt = null;
+      });
+      return;
+    }
+    openModal('Install OFFLINE CBT STUDIO (Phone & PC)',
+      '<p style="font-size:14px;margin-bottom:12px;">Install this app on your phone or laptop so it opens full-screen and works 100% without internet:</p>' +
+      '<div style="display:grid;gap:10px;margin-bottom:14px;">' +
+        '<div class="stat-card"><strong>Android (Chrome / Edge):</strong><div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Open your GitHub Pages link &rarr; Tap the 3-dot menu (&vellip;) &rarr; Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div></div>' +
+        '<div class="stat-card"><strong>iPhone / iPad (Safari):</strong><div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Tap the <strong>Share</strong> icon &rarr; Scroll down &rarr; Tap <strong>Add to Home Screen</strong>.</div></div>' +
+        '<div class="stat-card"><strong>Windows / Mac (Chrome / Edge):</strong><div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Click the <strong>Install</strong> icon inside the right side of the browser address bar.</div></div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary btn-sm" id="instCloseBtn">Got It</button></div>'
+    );
+    $('instCloseBtn').addEventListener('click', closeModal);
+  }
+
+  /* ================= EVENTS ================= */
+  function bindEvents() {
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    $('themeToggleBtn').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('cbt_studio_theme', next); } catch (e) {}
+    });
+
+    $('installAppBtn').addEventListener('click', handleInstallClick);
+    $('modalCloseBtn').addEventListener('click', closeModal);
+    $('modalBackdrop').addEventListener('click', (e) => { if (e.target === $('modalBackdrop')) closeModal(); });
+
+    // Upload controls
+    $('btnPickPdf').addEventListener('click', (e) => { e.stopPropagation(); $('fileInputDocs').click(); });
+    $('btnPickPhoto').addEventListener('click', (e) => { e.stopPropagation(); $('fileInputPhotos').click(); });
+    $('btnOpenPaste').addEventListener('click', (e) => { e.stopPropagation(); openPasteModal(); });
+    $('btnLibAddMore').addEventListener('click', () => { switchTab('dashboard'); $('fileInputDocs').click(); });
+
+    $('fileInputDocs').addEventListener('change', (e) => { handleFilesUpload(e.target.files); e.target.value = ''; });
+    $('fileInputPhotos').addEventListener('change', (e) => { handleFilesUpload(e.target.files); e.target.value = ''; });
+
+    const dz = $('dropzone');
+    dz.addEventListener('click', () => $('fileInputDocs').click());
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      handleFilesUpload(e.dataTransfer.files);
+    });
+
+    // Launchers
+    $('heroStartBtn').addEventListener('click', () => startNewExam());
+    $('btnStartConfigured').addEventListener('click', () => startNewExam());
+    $('btnExamEmptyStart').addEventListener('click', () => startNewExam());
+    $('btnScoreGoDash').addEventListener('click', () => switchTab('dashboard'));
+    $('btnNewTestFromSc').addEventListener('click', () => startNewExam());
+
+    // Library Section Tabs & Selection Controls
+    $('libSectionTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-sec-tab]');
+      if (!btn) return;
+      state.libSection = btn.getAttribute('data-sec-tab');
+      renderLibrary();
+    });
+
+    $('btnSelectAllSec').addEventListener('click', async () => {
+      const targets = state.libSection === 'All'
+        ? state.files
+        : state.files.filter((f) => f.section === state.libSection);
+      if (!targets.length) return;
+      targets.forEach((f) => { f.included = true; });
+      await dbPutMany('files', targets);
+      renderDashboardStats();
+      renderLibrary();
+      showToast('Selected all ' + targets.length + ' file(s) in ' + state.libSection + '.', 'success');
+    });
+
+    $('btnDeselectAll').addEventListener('click', async () => {
+      if (!state.files.length) return;
+      state.files.forEach((f) => { f.included = false; });
+      await dbPutMany('files', state.files);
+      renderDashboardStats();
+      renderLibrary();
+      showToast('Selection cleared. Tick the files you want in your test.', 'warn');
+    });
+
+    $('btnStartFromSelected').addEventListener('click', () => {
+      const selFiles = state.files.filter((f) => f.included);
+      if (!selFiles.length) {
+        showToast('Please tick at least 1 saved file first!', 'error');
+        return;
+      }
+      const title = selFiles.length === 1
+        ? selFiles[0].name
+        : ('Selected ' + selFiles.length + ' Files CBT Mock');
+      startNewExam(null, title);
+    });
+
+    // Library delegation
+    $('libraryList').addEventListener('change', async (e) => {
+      const cb = e.target.closest('input[data-toggle-file]');
+      if (cb) {
+        const f = state.files.find((x) => x.id === cb.getAttribute('data-toggle-file'));
+        if (f) {
+          f.included = cb.checked;
+          await dbPutMany('files', [f]);
+          renderDashboardStats();
+          renderLibrary();
+        }
+        return;
+      }
+      const sel = e.target.closest('select[data-move-sec]');
+      if (sel) {
+        const f = state.files.find((x) => x.id === sel.getAttribute('data-move-sec'));
+        if (f) {
+          f.section = sel.value;
+          await dbPutMany('files', [f]);
+          renderLibrary();
+          showToast('Moved "' + f.name + '" to ' + f.section + '.', 'success');
+        }
+      }
+    });
+
+    $('libraryList').addEventListener('click', (e) => {
+      const del = e.target.closest('button[data-del-file]');
+      if (del) { deleteFileAndQuestions(del.getAttribute('data-del-file')); return; }
+      const keyBtn = e.target.closest('button[data-key-file]');
+      if (keyBtn) { openAnswerKeyModal(keyBtn.getAttribute('data-key-file')); return; }
+      const testBtn = e.target.closest('button[data-test-file]');
+      if (testBtn) {
+        const fid = testBtn.getAttribute('data-test-file');
+        const f = state.files.find((x) => x.id === fid);
+        const qs = shuffleArray(state.questions.filter((q) => q.fileId === fid)).slice(0, 100);
+        startNewExam(qs, f ? f.name : 'Single File Mock');
+      }
+    });
+
+    $('btnLoadSampleAgain').addEventListener('click', () => seedStarterBank(true));
+    $('btnExportBackup').addEventListener('click', () => {
+      const payload = JSON.stringify({ app: 'OFFLINE CBT STUDIO', exportedAt: new Date().toISOString(), questions: state.questions }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'offline-cbt-studio-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup JSON downloaded!', 'success');
+    });
+
+    // Exam controls
+    $('qOptionsWrap').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-opt-idx]');
+      if (!btn || !state.exam || state.exam.paused) return;
+      state.exam.responses[state.exam.currentIdx] = parseInt(btn.getAttribute('data-opt-idx'), 10);
+      renderExam();
+    });
+
+    $('paletteGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-q-idx]');
+      if (!btn || !state.exam || state.exam.paused) return;
+      state.exam.currentIdx = parseInt(btn.getAttribute('data-q-idx'), 10);
+      renderExam();
+    });
+
+    $('btnPrevQ').addEventListener('click', () => {
+      if (!state.exam || state.exam.currentIdx <= 0) return;
+      state.exam.currentIdx--;
+      renderExam();
+    });
+
+    $('btnSaveNext').addEventListener('click', () => {
+      if (!state.exam) return;
+      if (state.exam.currentIdx < state.exam.questions.length - 1) state.exam.currentIdx++;
+      renderExam();
+    });
+
+    $('btnMarkNext').addEventListener('click', () => {
+      if (!state.exam) return;
+      state.exam.marked[state.exam.currentIdx] = !state.exam.marked[state.exam.currentIdx];
+      if (state.exam.currentIdx < state.exam.questions.length - 1) state.exam.currentIdx++;
+      renderExam();
+    });
+
+    $('btnClearResp').addEventListener('click', () => {
+      if (!state.exam) return;
+      state.exam.responses[state.exam.currentIdx] = -1;
+      state.exam.marked[state.exam.currentIdx] = false;
+      renderExam();
+    });
+
+    $('btnPauseExam').addEventListener('click', () => {
+      if (!state.exam) return;
+      state.exam.paused = !state.exam.paused;
+      renderExam();
+      showToast(state.exam.paused ? 'Exam paused.' : 'Exam resumed.', 'warn');
+    });
+
+    $('btnSubmitExam').addEventListener('click', confirmSubmitModal);
+
+    $('qImageEl').addEventListener('click', () => {
+      if (!$('qImageEl').src) return;
+      openModal('Question Photo Zoom', '<div style="text-align:center;"><img src="' + $('qImageEl').src + '" alt="Zoomed question" style="max-width:100%;height:auto;border-radius:8px;"></div>');
+    });
+
+    // Review & History
+    $('reviewFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      state.reviewFilter = btn.getAttribute('data-filter');
+      const rec = state.activeScorecard || state.history[0];
+      if (rec) renderReviewList(rec);
+    });
+
+    $('historyList').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-open-hist]');
+      if (!el) return;
+      const found = state.history.find((h) => h.id === el.getAttribute('data-open-hist'));
+      if (found) {
+        state.activeScorecard = found;
+        state.reviewFilter = 'all';
+        renderScorecard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    $('btnReattemptWrong').addEventListener('click', () => {
+      const rec = state.activeScorecard || state.history[0];
+      if (!rec) return;
+      const wrongQs = rec.questions.filter((q, i) => rec.responses[i] !== -1 && q.answer !== -1 && rec.responses[i] !== q.answer);
+      if (!wrongQs.length) {
+        showToast('No wrong questions in this test!', 'success');
+        return;
+      }
+      startNewExam(wrongQs, 'Wrong Questions Practice (' + wrongQs.length + ' Qs)');
+    });
+
+    // Keyboard shortcuts during exam
+    document.addEventListener('keydown', (e) => {
+      if (state.activeTab !== 'exam' || !state.exam || state.exam.paused) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (['a','b','c','d'].includes(k)) {
+        state.exam.responses[state.exam.currentIdx] = ['a','b','c','d'].indexOf(k);
+        renderExam();
+      } else if (['1','2','3','4'].includes(k)) {
+        state.exam.responses[state.exam.currentIdx] = parseInt(k, 10) - 1;
+        renderExam();
+      } else if (e.key === 'ArrowRight') {
+        if (state.exam.currentIdx < state.exam.questions.length - 1) { state.exam.currentIdx++; renderExam(); }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.exam.currentIdx > 0) { state.exam.currentIdx--; renderExam(); }
+      } else if (k === 'm') {
+        state.exam.marked[state.exam.currentIdx] = !state.exam.marked[state.exam.currentIdx];
+        renderExam();
+      } else if (k === 'c') {
+        state.exam.responses[state.exam.currentIdx] = -1;
+        renderExam();
+      }
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      $('installAppBtn').classList.remove('btn-soft');
+      $('installAppBtn').classList.add('btn-success');
+    });
+
+    window.addEventListener('online', updateOnlineBadge);
+    window.addEventListener('offline', updateOnlineBadge);
+  }
+
+  function updateOnlineBadge() {
+    $('offlineBadge').textContent = navigator.onLine ? 'Offline Ready • Online' : 'Running 100% Offline';
+  }
+
+  /* ================= BOOT ================= */
+  async function boot() {
+    try {
+      const savedTheme = localStorage.getItem('cbt_studio_theme');
+      if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+    bindEvents();
+    updateOnlineBadge();
+    await initDB();
+    await loadAllFromDB();
+    if (!state.files.length) await seedStarterBank(false);
+    renderAll();
+  }
+
+  boot();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
